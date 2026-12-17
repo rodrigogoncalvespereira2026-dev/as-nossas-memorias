@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Temos um presente para ti</title>
+<meta name="theme-color" content="#0f1730">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Caveat:wght@600&family=Inter:wght@400;600&display=swap">
+<style>
+:root{--bg:#0f1730;--fg:#eef1fb;--muted:#a5afce;--card:#f6f4ee;--line:#2c3859;--accent:#ff6b7d;--gold:#ffd05a;--display:"Bricolage Grotesque",system-ui,sans-serif;--hand:"Caveat",cursive;--body:Inter,system-ui,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:radial-gradient(ellipse at 50% 30%,#1d2b5c,#050812);color:var(--fg);font:16px/1.6 var(--body);display:grid;place-items:center;overflow:hidden;padding:24px}
+.wrap{width:min(92vw,420px);text-align:center}
+h1{font:800 clamp(1.6rem,7vw,2.4rem)/1.1 var(--display);margin:0 0 6px}
+p.sub{color:var(--muted);margin:0 0 28px;font-size:.95rem}
+.env{position:relative;width:100%;height:240px;margin:0 auto 24px;cursor:pointer;perspective:900px}
+.env .corpo{position:absolute;left:0;right:0;bottom:0;height:170px;border-radius:10px;background:linear-gradient(160deg,#f6e8c8,#e6cf9f);box-shadow:0 16px 30px #0006}
+.env .aba{position:absolute;left:0;right:0;top:30px;height:120px;background:#dcc088;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:50% 0;transition:transform .7s cubic-bezier(.2,.8,.25,1);z-index:2}
+.env .selo{position:absolute;left:50%;top:78px;width:46px;height:46px;margin-left:-23px;border-radius:50%;background:#b3243b;color:#ffd05a;display:grid;place-items:center;font:800 1.2rem var(--display);z-index:3;box-shadow:0 4px 10px #0004;transition:transform .5s ease,opacity .4s ease}
+.env.aberto .aba{transform:rotateX(180deg)}
+.env.aberto .selo{transform:scale(0);opacity:0}
+.revela{margin-top:0;opacity:0;transform:translateY(20px);transition:opacity .6s ease .35s,transform .6s ease .35s;pointer-events:none}
+.env.aberto ~ .revela{opacity:1;transform:none;pointer-events:auto}
+.qr{display:inline-block;padding:14px;background:#fff;border-radius:14px;box-shadow:0 12px 30px #0006}
+.qr img{display:block;width:min(60vw,260px);height:auto;border-radius:6px}
+.txt{margin-top:16px;font:600 1.1rem/1.3 var(--hand);color:#ffe2a6}
+.link{display:inline-block;margin-top:12px;color:var(--accent);font-weight:600;text-decoration:none;border-bottom:2px solid var(--accent);padding-bottom:2px}
+.dica{color:var(--muted);font-size:.85rem;margin-top:18px}
+.confetti{position:fixed;inset:0;pointer-events:none}
+</style>
+</head>
+<body>
+<canvas class="confetti" id="confetti" aria-hidden="true"></canvas>
+<div class="wrap">
+  <h1>Temos um presente para ti</h1>
+  <p class="sub">Toca no envelope para abrir.</p>
+  <div class="env" id="env" role="button" tabindex="0" aria-label="Abrir o envelope">
+    <div class="corpo"></div>
+    <div class="aba"></div>
+    <div class="selo">★</div>
+  </div>
+  <div class="revela" id="revela">
+    <div class="qr"><img src="qr-site.png" alt="Código QR do site"></div>
+    <p class="txt">Lê o código com o telemóvel para entrar.</p>
+    <a class="link" href="index.html">Ou abre aqui: As nossas memórias</a>
+  </div>
+  <p class="dica">Guarda esta página nos favoritos para mostrares no Natal.</p>
+</div>
+<script>
+const env=document.getElementById('env');
+const revela=document.getElementById('revela');
+let aberto=false;
+function abrir(){
+  if(aberto)return;aberto=true;
+  env.classList.add('aberto');
+  env.setAttribute('aria-expanded','true');
+  dispararConfetti();
+}
+env.addEventListener('click',abrir);
+env.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();abrir()}});
+// Confetti simples
+const cv=document.getElementById('confetti'),ctx=cv.getContext('2d');
+const cores=['#ffd05a','#ff6b7d','#5fd3a6','#ffffff','#b3243b'];
+let ps=[],raf=0;
+function size(){const r=devicePixelRatio||1;cv.width=innerWidth*r;cv.height=innerHeight*r;ctx.setTransform(r,0,0,r,0,0)}
+function passo(){
+  const w=innerWidth,h=innerHeight;ctx.clearRect(0,0,w,h);
+  ps=ps.filter(p=>p.y<h+40);
+  for(const p of ps){p.vy+=0.1;p.x+=p.vx;p.y+=p.vy;p.rot+=p.vr;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);ctx.globalAlpha=p.a;ctx.fillStyle=p.c;ctx.fillRect(-p.s/2,-p.s/3,p.s,p.s*0.66);ctx.restore()}
+  if(ps.length)raf=requestAnimationFrame(passo);else{raf=0;ctx.clearRect(0,0,innerWidth,innerHeight)}
+}
+function dispararConfetti(){
+  if(!cv.width)size();
+  const ox=innerWidth/2,oy=innerHeight*0.35;
+  for(let i=0;i<120;i++)ps.push({x:ox+(Math.random()-.5)*200,y:oy+(Math.random()-.5)*20,vx:(Math.random()-.5)*5,vy:-3-Math.random()*6,rot:Math.random()*6,vr:(Math.random()-.5)*0.3,s:6+Math.random()*8,c:cores[i%cores.length],a:0.95});
+  if(!raf)raf=requestAnimationFrame(passo);
+}
+size();addEventListener('resize',size);
+</script>
+</body>
+</html>
