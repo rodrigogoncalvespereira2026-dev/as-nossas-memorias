@@ -14,20 +14,30 @@ body{background:radial-gradient(ellipse at 50% 30%,#1d2b5c,#050812);color:var(--
 .wrap{width:min(92vw,420px);text-align:center}
 h1{font:800 clamp(1.6rem,7vw,2.4rem)/1.1 var(--display);margin:0 0 6px}
 p.sub{color:var(--muted);margin:0 0 28px;font-size:.95rem}
-.env{position:relative;width:100%;height:240px;margin:0 auto 24px;cursor:pointer;perspective:900px}
-.env .corpo{position:absolute;left:0;right:0;bottom:0;height:170px;border-radius:10px;background:linear-gradient(160deg,#f6e8c8,#e6cf9f);box-shadow:0 16px 30px #0006}
-.env .aba{position:absolute;left:0;right:0;top:30px;height:120px;background:#dcc088;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:50% 0;transition:transform .7s cubic-bezier(.2,.8,.25,1);z-index:2}
-.env .selo{position:absolute;left:50%;top:78px;width:46px;height:46px;margin-left:-23px;border-radius:50%;background:#b3243b;color:#ffd05a;display:grid;place-items:center;font:800 1.2rem var(--display);z-index:3;box-shadow:0 4px 10px #0004;transition:transform .5s ease,opacity .4s ease}
+.cena{position:relative;width:100%;height:300px;margin:0 auto 16px}
+.env{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:min(86vw,340px);height:190px;cursor:pointer;perspective:900px}
+.env .corpo{position:absolute;left:0;right:0;bottom:0;height:150px;border-radius:10px;background:linear-gradient(160deg,#f6e8c8,#e6cf9f);box-shadow:0 16px 30px #0006}
+.env .aba{position:absolute;left:0;right:0;top:20px;height:110px;background:#dcc088;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:50% 0;transition:transform .7s cubic-bezier(.2,.8,.25,1);z-index:2}
+.env .selo{position:absolute;left:50%;top:66px;width:46px;height:46px;margin-left:-23px;border-radius:50%;background:#b3243b;color:#ffd05a;display:grid;place-items:center;font:800 1.2rem var(--display);z-index:3;box-shadow:0 4px 10px #0004;transition:transform .5s ease,opacity .4s ease}
 .env.aberto .aba{transform:rotateX(180deg)}
 .env.aberto .selo{transform:scale(0);opacity:0}
-.revela{margin-top:0;opacity:0;transform:translateY(20px);transition:opacity .6s ease .35s,transform .6s ease .35s;pointer-events:none}
-.env.aberto ~ .revela{opacity:1;transform:none;pointer-events:auto}
-.qr{display:inline-block;padding:14px;background:#fff;border-radius:14px;box-shadow:0 12px 30px #0006}
-.qr img{display:block;width:min(60vw,260px);height:auto;border-radius:6px}
+.cardWrap{position:absolute;left:50%;bottom:60px;transform:translateX(-50%) translateY(40px) scale(.92);opacity:0;transition:transform .7s cubic-bezier(.2,.9,.3,1.05) .35s,opacity .5s ease .35s;z-index:4;perspective:1000px}
+.env.aberto ~ .cardWrap{transform:translateX(-50%) translateY(-90px) scale(1);opacity:1}
+.card{position:relative;width:min(58vw,230px);height:min(58vw,230px);cursor:pointer;transform-style:preserve-3d;transform:rotateY(180deg);transition:transform .6s cubic-bezier(.2,.8,.25,1);border-radius:14px;box-shadow:0 14px 34px #0007}
+.card.virado{transform:rotateY(0deg)}
+.face{position:absolute;inset:0;border-radius:14px;backface-visibility:hidden;display:grid;place-items:center;padding:14px;overflow:hidden}
+.frente{background:#fff;color:#1d2440;transform:rotateY(0deg)}
+.verso{background:linear-gradient(160deg,#f6e8c8,#e6cf9f);color:#1d2440;transform:rotateY(180deg);text-align:center;padding:22px}
+.verso h2{font:800 1.4rem/1.1 var(--display);margin:0 0 8px;color:#b3243b}
+.verso p{font:600 1.25rem/1.3 var(--hand);margin:0;color:#1d2440}
+.qr{display:grid;place-items:center}
+.qr img{display:block;width:100%;height:auto;border-radius:6px}
 .txt{margin-top:16px;font:600 1.1rem/1.3 var(--hand);color:#ffe2a6}
 .link{display:inline-block;margin-top:12px;color:var(--accent);font-weight:600;text-decoration:none;border-bottom:2px solid var(--accent);padding-bottom:2px}
 .dica{color:var(--muted);font-size:.85rem;margin-top:18px}
 .confetti{position:fixed;inset:0;pointer-events:none}
+.indicador{position:absolute;bottom:-26px;left:50%;transform:translateX(-50%);color:var(--muted);font-size:.8rem;white-space:nowrap;opacity:0;transition:opacity .4s ease .9s}
+.env.aberto ~ .indicador{opacity:1}
 </style>
 </head>
 <body>
@@ -35,31 +45,48 @@ p.sub{color:var(--muted);margin:0 0 28px;font-size:.95rem}
 <div class="wrap">
   <h1>Temos um presente para ti</h1>
   <p class="sub">Toca no envelope para abrir.</p>
-  <div class="env" id="env" role="button" tabindex="0" aria-label="Abrir o envelope">
-    <div class="corpo"></div>
-    <div class="aba"></div>
-    <div class="selo">★</div>
+  <div class="cena">
+    <div class="env" id="env" role="button" tabindex="0" aria-label="Abrir o envelope">
+      <div class="corpo"></div>
+      <div class="aba"></div>
+      <div class="selo">★</div>
+    </div>
+    <div class="cardWrap" id="cardWrap">
+      <div class="card" id="card" role="button" tabindex="0" aria-label="Virar o cartão">
+        <div class="face frente">
+          <div class="qr"><img src="qr-site.png" alt="Código QR do site"></div>
+        </div>
+        <div class="face verso">
+          <h2>Para ti</h2>
+          <p>Um presente de Natal.<br>Toca para revelar.</p>
+        </div>
+      </div>
+    </div>
+    <div class="indicador">Toca no cartão para virar</div>
   </div>
-  <div class="revela" id="revela">
-    <div class="qr"><img src="qr-site.png" alt="Código QR do site"></div>
-    <p class="txt">Lê o código com o telemóvel para entrar.</p>
-    <a class="link" href="index.html">Ou abre aqui: As nossas memórias</a>
-  </div>
+  <p class="txt" id="txt">Lê o código com o telemóvel para entrar.</p>
+  <a class="link" href="index.html">Ou abre aqui: As nossas memórias</a>
   <p class="dica">Guarda esta página nos favoritos para mostrares no Natal.</p>
 </div>
 <script>
 const env=document.getElementById('env');
-const revela=document.getElementById('revela');
-let aberto=false;
+const card=document.getElementById('card');
+let aberto=false,virado=false;
 function abrir(){
   if(aberto)return;aberto=true;
   env.classList.add('aberto');
   env.setAttribute('aria-expanded','true');
   dispararConfetti();
 }
+function virar(){
+  if(!aberto||virado)return;virado=true;
+  card.classList.add('virado');
+  card.setAttribute('aria-pressed','true');
+}
 env.addEventListener('click',abrir);
 env.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();abrir()}});
-// Confetti simples
+card.addEventListener('click',virar);
+card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();virar()}});
 const cv=document.getElementById('confetti'),ctx=cv.getContext('2d');
 const cores=['#ffd05a','#ff6b7d','#5fd3a6','#ffffff','#b3243b'];
 let ps=[],raf=0;
