@@ -54,7 +54,9 @@ nav a:hover{color:var(--accent)}
 .arvorePlay{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:#ffffffee;color:#0a0f1d;border:0;font-size:1.5rem;padding-left:5px;cursor:pointer;box-shadow:0 0 24px #00f0ff88,0 0 48px #00f0ff44;display:grid;place-items:center;z-index:5;transition:transform .2s ease,filter .2s ease}
 .arvorePlay:hover{filter:brightness(1.1);transform:translate(-50%,-50%) scale(1.06)}
 .arvoreBase{position:absolute;bottom:7%;left:50%;transform:translateX(-50%);width:34%;height:8px;border-radius:999px;background:#00f0ff;box-shadow:0 0 18px #00f0ff,0 0 40px #00f0ff66;z-index:2}
-.flutuante{position:absolute;color:#ffffffaa;font:600 .85rem var(--body);text-shadow:0 0 8px #00f0ff;pointer-events:none;z-index:2}
+.flutuante{position:absolute;color:#ffffffaa;font:600 .85rem var(--body);text-shadow:0 0 8px #00f0ff;pointer-events:none;z-index:2;animation:flutuar 3.6s ease-in-out infinite alternate}
+@keyframes flutuar{to{transform:translateY(-8px) translateX(4px);opacity:.6}}
+#presente.aberto .arvore{opacity:0;transform:scale(1.08);transition:opacity .45s ease,transform .45s ease}
 .snowbtn{font:inherit;font-size:.85rem;color:var(--muted);background:transparent;border:1px solid var(--line);border-radius:99px;padding:8px 14px;cursor:pointer}
 
 /* Ecrã inicial: abrir o presente */
@@ -258,17 +260,6 @@ dialog#lb::backdrop{background:#050a18e6}
 <div id="presente" role="dialog" aria-modal="true" aria-labelledby="presTitulo">
   <button type="button" class="saltar" id="saltar">Saltar</button>
   <p class="presTitulo" id="presTitulo">Temos um presente para ti</p>
-  <button type="button" class="presenteBtn" id="giftbtn" aria-label="Abrir o presente">
-    <span class="caixa"></span>
-    <span class="tampa"></span>
-    <span class="laco" aria-hidden="true"><i></i><i></i><b></b></span>
-  </button>
-  <p class="presSub" id="presDica">Toca na caixa para abrir.</p>
-</div>
-
-<main>
-<div class="lights" aria-hidden="true"></div>
-<section class="hero" aria-labelledby="titulo">
   <div class="arvore" aria-label="Árvore de Natal">
     <div class="arvoreLogo">VILUX</div>
     <div class="arvoreEstrela">★</div>
@@ -281,7 +272,7 @@ dialog#lb::backdrop{background:#050a18e6}
       <div class="faixa"><span>* / + { }</span></div>
       <div class="faixa"><span>U ( * ) &lt; &gt;</span></div>
     </div>
-    <button type="button" class="arvorePlay" id="arvorePlay" aria-label="Abrir o filme">▶</button>
+    <button type="button" class="arvorePlay" id="giftbtn" aria-label="Abrir o filme">▶</button>
     <span class="flutuante" style="top:14%;left:8%">V</span>
     <span class="flutuante" style="top:22%;right:10%">A</span>
     <span class="flutuante" style="top:40%;left:6%">[</span>
@@ -289,6 +280,12 @@ dialog#lb::backdrop{background:#050a18e6}
     <span class="flutuante" style="top:72%;left:12%">1</span>
     <div class="arvoreBase"></div>
   </div>
+  <p class="presSub" id="presDica">Toca no play para abrir.</p>
+</div>
+
+<main>
+<div class="lights" aria-hidden="true"></div>
+<section class="hero" aria-labelledby="titulo">
   <h1><button type="button" class="titulobtn" id="titulo" title="Segredo: toca aqui"></button></h1>
   <p class="lead" id="intro"></p>
   <div class="count" id="count"></div>
@@ -369,7 +366,7 @@ const SITE = {
   titulo: "As nossas memórias",
   intro: "Os momentos que vivemos juntos, guardados num só sítio. Feliz Natal, malta!",
   // Ecrã inicial "Abrir o presente"
-  presente: { titulo: "Temos um presente para ti", dica: "Toca na caixa para abrir.", botao: "Abrir o presente", saltar: "Saltar" },
+  presente: { titulo: "Temos um presente para ti", dica: "Toca no play para abrir.", botao: "Abrir o presente", saltar: "Saltar" },
   // Música de fundo (toca no filme e no botão do site). Para trocar, substitui ./musica/natal.mp3 ou escreve aqui outro caminho. Se ficar vazio, não há música.
   musica: "musica/natal.mp3",
   numeros: [
@@ -822,8 +819,6 @@ const Cine=(function(){
 function iniciarCine(){Cine.abrir()}
 const herobtn=$("herobtn");
 if(herobtn)herobtn.addEventListener("click",()=>{Mus.tocar();iniciarCine()});
-const arvorePlay=$("arvorePlay");
-if(arvorePlay)arvorePlay.addEventListener("click",()=>{Mus.tocar();iniciarCine()});
 
 // Ecrã inicial "Abrir o presente": abrir a caixa leva ao filme; "Saltar" vai direito ao site.
 (function(){
