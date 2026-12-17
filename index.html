@@ -44,6 +44,19 @@ nav a:hover{color:var(--accent)}
 .heroBtn:hover{filter:brightness(1.08)}
 .snowbtn{font:inherit;font-size:.85rem;color:var(--muted);background:transparent;border:1px solid var(--line);border-radius:99px;padding:8px 14px;cursor:pointer}
 
+/* Ecrã inicial: árvore animada (antes do presente) */
+#arvore{position:fixed;inset:0;z-index:60;background:#05070d;transition:opacity .6s ease}
+#arvore[hidden]{display:none!important}
+#arvore canvas{display:block;width:100vw;height:100vh;height:100dvh}
+#arvore #ui{position:fixed;left:0;right:0;bottom:max(10px,env(safe-area-inset-bottom));display:flex;justify-content:center;flex-wrap:wrap;gap:8px;padding:0 8px;opacity:.6;transition:opacity .3s;z-index:2}
+#arvore #ui:hover{opacity:1}
+#arvore #ui button{font:12px/1 Menlo,Consolas,"DejaVu Sans Mono","Courier New",monospace;color:#9fb0c8;background:rgba(10,14,24,.7);border:1px solid #2a3348;border-radius:6px;padding:7px 10px;cursor:pointer}
+#arvore #ui button:active{background:#1a2234}
+#arvore #ui button.on{color:#e8b04a;border-color:#6b5426}
+#arvore #tapHint,#arvore #treeContinue{position:fixed;left:0;right:0;top:44px;text-align:center;font:12px Menlo,Consolas,"DejaVu Sans Mono","Courier New",monospace;color:#e8b04a;opacity:.85;pointer-events:none;z-index:2;animation:blink 1.6s ease-in-out infinite}
+#arvore #treeContinue{font-size:14px;color:#fff;background:rgba(10,14,24,.7);padding:8px 12px;border-radius:8px;pointer-events:none}
+@keyframes blink{50%{opacity:.35}}
+
 /* Ecrã inicial: abrir o presente */
 #presente{position:fixed;inset:0;z-index:50;display:grid;place-items:center;align-content:center;gap:14px;padding:24px;background:var(--bg);text-align:center;transition:opacity .55s ease,visibility .55s ease}
 #presente.sai{opacity:0;visibility:hidden;pointer-events:none}
@@ -240,6 +253,20 @@ dialog#lb::backdrop{background:#050a18e6}
 <body>
 <canvas id="snow" aria-hidden="true"></canvas>
 <canvas id="confetti" aria-hidden="true"></canvas>
+
+<!-- Ecrã inicial: árvore animada. Tocar no ecrã (depois de terminar) leva ao presente. -->
+<div id="arvore" role="dialog" aria-modal="true" aria-label="Árvore de Natal animada">
+  <canvas id="c"></canvas>
+  <audio id="aud" src="musica/last-christmas.mp3" loop preload="auto" playsinline></audio>
+  <div id="tapHint" hidden>♪ toca no ecrã para ativar a música</div>
+  <div id="treeContinue" hidden>Toca no ecrã para continuar</div>
+  <div id="ui">
+    <button id="bPause" type="button">[ pausa ]</button>
+    <button id="bRestart" type="button">[ reiniciar ]</button>
+    <button id="bShot" type="button">[ captura ]</button>
+    <button id="bMusic" type="button">[ ♪ música: não ]</button>
+  </div>
+</div>
 
 <!-- Ecrã inicial: o presente. Tem sempre um botão visível para saltar. -->
 <div id="presente" role="dialog" aria-modal="true" aria-labelledby="presTitulo">
@@ -836,6 +863,46 @@ if(herobtn)herobtn.addEventListener("click",()=>{Mus.tocar();iniciarCine()});
     raf=requestAnimationFrame(draw)};
   btn.onclick=()=>{on=!on;label();if(on&&!raf)draw();if(!on)ctx.clearRect(0,0,w,h)};
   addEventListener("resize",size);size();label();if(on)draw();
+})();
+</script>
+
+<!-- Árvore animada: código extraído do reel VILUX -->
+<script src="tree-app.js"></script>
+<script>
+(function(){
+  const aud=document.getElementById('aud');
+  const tapHint=document.getElementById('tapHint');
+  const bMusic=document.getElementById('bMusic');
+  const bRestart=document.getElementById('bRestart');
+  if(!aud) return;
+  let musicOn=false;
+  function setMusicUI(on){ musicOn=on; bMusic.classList.toggle('on',on); bMusic.textContent=on?'[ ♪ música: sim ]':'[ ♪ música: não ]'; }
+  aud.volume=.7;
+  aud.addEventListener('play',()=>{ setMusicUI(true); if(tapHint) tapHint.hidden=true; });
+  aud.addEventListener('pause',()=>{ setMusicUI(false); });
+  let pending=false;
+  function tryPlay(){ aud.play().then(()=>{ pending=false; }).catch(()=>{ if(tapHint) tapHint.hidden=false; pending=true; }); }
+  tryPlay();
+  function unlockPlay(e){ if(!pending) return; if(e.target && e.target.id==='bMusic') return; aud.play().catch(()=>{}); pending=false; if(tapHint) tapHint.hidden=true; ['pointerdown','keydown','touchstart'].forEach(ev=>window.removeEventListener(ev,unlockPlay,true)); }
+  if(pending){ ['pointerdown','keydown','touchstart'].forEach(ev=>window.addEventListener(ev,unlockPlay,true)); }
+  bMusic.addEventListener('click',()=>{ if(aud.paused) aud.play().catch(()=>{}); else aud.pause(); });
+  if(bRestart) bRestart.addEventListener('click',()=>{ if(!aud.paused){ aud.currentTime=0; } });
+})();
+(function(){
+  const arvore=document.getElementById('arvore');
+  if(!arvore) return;
+  function dismiss(){
+    if(!window.treeFinished) return;
+    const aud=document.getElementById('aud'); if(aud){ try{aud.pause();}catch(e){} }
+    window.treeDismissed=true;
+    arvore.style.opacity='0';
+    setTimeout(()=>{ arvore.hidden=true; },600);
+  }
+  arvore.addEventListener('click', function(e){
+    if(!window.treeFinished) return;
+    if(e.target && e.target.closest && e.target.closest('#ui')) return;
+    dismiss();
+  });
 })();
 </script>
 </body>
