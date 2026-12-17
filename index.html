@@ -1,0 +1,910 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>As nossas memórias</title>
+<meta name="description" content="Álbum digital de Natal para um grupo de amigos: contagem decrescente, neve, números do grupo, álbum de fotografias e vídeos por ano, mapa das nossas aventuras, prémios, frases, mensagens para cada amigo, quiz e planos para 2027.">
+<meta name="theme-color" content="#eef2f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1730" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Caveat:wght@600&family=Inter:wght@400;600&display=swap">
+<style>
+/* Layout: ecrã do presente, luzes, título com contagem, números, álbum em polaroids, mapa, prémios, frases, cartas em envelope, quiz, planos, mensagem final */
+:root{--bg:#eef2f8;--fg:#17213d;--muted:#56617e;--card:#fff;--line:#cdd5e6;--accent:#b3243b;--on-accent:#fff;--ink:#1d2440;--slot:#dde3ef;--flake:#9fb4dc;--gold:#9a6a00;--focus:#b3243b;
+--display:"Bricolage Grotesque",system-ui,sans-serif;--hand:"Caveat",cursive;--body:Inter,system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1730;--fg:#eef1fb;--muted:#a5afce;--card:#f6f4ee;--line:#2c3859;--accent:#ff6b7d;--on-accent:#1a0a10;--slot:#d9d8d3;--flake:#ffffff;--gold:#ffc44d;--focus:#ffc44d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1730;--fg:#eef1fb;--muted:#a5afce;--card:#f6f4ee;--line:#2c3859;--accent:#ff6b7d;--on-accent:#1a0a10;--slot:#d9d8d3;--flake:#ffffff;--gold:#ffc44d;--focus:#ffc44d;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;overflow-x:clip}
+html.preso,html.preso body{overflow:hidden}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 var(--body);overflow-x:clip;-webkit-tap-highlight-color:transparent}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60}
+main{position:relative;z-index:1;max-width:960px;margin:0 auto;padding-block:8px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.lights{display:flex;justify-content:space-between;border-top:2px solid var(--line);margin-top:10px}
+.lights i{width:10px;height:15px;border-radius:50%;background:#ffc44d;box-shadow:0 0 12px 3px #ffc44d66;margin-top:2px;animation:glow 2.4s ease-in-out infinite alternate}
+.lights i:nth-child(3n+2){background:#ff6b7d;box-shadow:0 0 12px 3px #ff6b7d66;animation-delay:.8s}
+.lights i:nth-child(3n){background:#5fd3a6;box-shadow:0 0 12px 3px #5fd3a666;animation-delay:1.6s}
+@keyframes glow{to{opacity:.45}}
+h1,h2,h3{font-family:var(--display);line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(2.6rem,10vw,5rem);margin:40px 0 12px;overflow-wrap:anywhere}
+h2{font-size:1.9rem;margin:64px 0 16px}
+h2[id]{scroll-margin-top:16px}
+.titulobtn{display:inline;font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;text-align:left;cursor:pointer;border-radius:6px;transition:color .2s}
+.titulobtn:hover{color:var(--accent)}
+.lead{max-width:52ch;color:var(--muted);margin:0;overflow-wrap:anywhere}
+.count{display:inline-block;margin-top:20px;font:600 1.7rem/1.2 var(--hand);color:var(--accent);border:2px dashed var(--accent);border-radius:8px;padding:6px 16px}
+nav{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:28px}
+nav a{color:var(--fg);font-weight:600;text-decoration:none;border-bottom:2px solid var(--accent);padding-block:2px}
+nav a:hover{color:var(--accent)}
+.controles{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px}
+.snowbtn{font:inherit;font-size:.85rem;color:var(--muted);background:transparent;border:1px solid var(--line);border-radius:99px;padding:8px 14px;cursor:pointer}
+
+/* Ecrã inicial: abrir o presente */
+#presente{position:fixed;inset:0;z-index:50;display:grid;place-items:center;align-content:center;gap:14px;padding:24px;background:var(--bg);text-align:center;transition:opacity .55s ease,visibility .55s ease}
+#presente.sai{opacity:0;visibility:hidden;pointer-events:none}
+.presTitulo{font:800 clamp(1.6rem,7vw,2.4rem)/1.1 var(--display);margin:0;max-width:18ch}
+.presSub{color:var(--muted);margin:0;max-width:34ch;font-size:.95rem}
+.saltar{position:absolute;top:max(14px,env(safe-area-inset-top,0px));right:max(14px,env(safe-area-inset-right,0px));font:600 .9rem var(--body);color:var(--fg);background:transparent;border:1.5px solid var(--line);border-radius:99px;padding:8px 18px;cursor:pointer}
+.presenteBtn{position:relative;width:190px;height:196px;border:0;padding:0;background:transparent;cursor:pointer;margin-top:4px;animation:baloicar 2.6s ease-in-out infinite}
+@keyframes baloicar{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-7px) rotate(1.5deg)}}
+.caixa{position:absolute;left:20px;bottom:6px;width:150px;height:105px;border-radius:8px;background:linear-gradient(135deg,#d3314a,#9c1b30);box-shadow:0 16px 28px #0004;transition:transform .5s ease}
+.caixa::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:26px;margin-left:-13px;background:#ffd05a}
+.tampa{position:absolute;left:3px;top:66px;width:184px;height:42px;border-radius:8px;background:linear-gradient(135deg,#ea435c,#b3243b);box-shadow:0 6px 10px #0003;transition:transform .75s cubic-bezier(.2,.8,.25,1),opacity .6s ease}
+.tampa::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:26px;margin-left:-13px;background:#ffd05a}
+.laco{position:absolute;left:50%;top:40px;width:64px;height:32px;margin-left:-32px;transition:transform .75s cubic-bezier(.2,.8,.25,1),opacity .6s ease}
+.laco i{position:absolute;top:0;width:30px;height:26px;border:8px solid #ffd05a;border-radius:50%}
+.laco i:first-child{left:0;transform:rotate(-20deg)}
+.laco i:last-child{right:0;transform:rotate(20deg)}
+.laco b{position:absolute;left:50%;top:14px;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:#ffd05a}
+#presente.aberto .presenteBtn{animation:none}
+#presente.aberto .tampa{transform:translate(34px,-170px) rotate(24deg);opacity:0}
+#presente.aberto .laco{transform:translate(34px,-196px) rotate(32deg);opacity:0}
+#presente.aberto .caixa{transform:scale(1.07)}
+
+/* Números */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:16px}
+.stat{border-top:3px solid var(--accent);padding-top:8px;min-width:0}
+.stat b{display:block;font:800 clamp(2.4rem,9vw,3.4rem)/1 var(--display);font-variant-numeric:tabular-nums}
+.stat span{color:var(--muted);font-size:.95rem}
+
+/* Álbum */
+.year{font-size:1.3rem;margin:28px 0 14px;color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:24px}
+.pol{background:var(--card);color:var(--ink);padding:10px 10px 8px;border:0;box-shadow:0 8px 20px #0003;transform:rotate(-1.5deg);font:inherit;cursor:pointer;min-width:0;display:block;text-align:left}
+.pol:nth-child(even){transform:rotate(1.5deg)}
+.pol:hover{transform:none}
+.media{position:relative;display:grid;place-items:center;aspect-ratio:4/3;background:var(--slot);color:#56617e;overflow:hidden}
+.media img,.media video{width:100%;height:100%;object-fit:cover;display:block}
+.media.vid::after{content:"▶";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;background:#0b1220cc;color:#fff;display:grid;place-items:center;font-size:1.2rem;padding-left:4px}
+.cap{display:block;font:600 1.45rem/1.2 var(--hand);padding-top:8px;overflow-wrap:anywhere}
+.vazio{color:var(--muted);border:1px dashed var(--line);border-radius:10px;padding:14px 16px;margin:0;font-size:.95rem}
+.awards .vazio,.cartas .vazio{grid-column:1/-1}
+
+/* Mapa das aventuras */
+.mapa{list-style:none;margin:0;padding:0;display:grid;gap:22px}
+.mapaAno{position:relative;border-left:3px solid var(--accent);padding-left:18px}
+.mapaAno::before{content:"";position:absolute;left:-8.5px;top:7px;width:14px;height:14px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px var(--bg)}
+.mapaAno h3{margin:0 0 8px;font-size:1.2rem;color:var(--accent)}
+.lugares{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.lugares li{background:var(--card);color:var(--ink);border-radius:99px;padding:6px 14px;font:600 1.25rem/1.25 var(--hand);box-shadow:0 3px 8px #0002;overflow-wrap:anywhere}
+
+/* Prémios */
+.awards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.award{border:1px solid var(--line);border-radius:6px;padding:16px;min-width:0}
+.award small{display:block;text-transform:uppercase;letter-spacing:.08em;font-weight:600;color:var(--gold)}
+.award h3{font-size:1.5rem;margin:4px 0}
+.award p{margin:0;color:var(--muted);overflow-wrap:anywhere}
+
+/* Frases */
+.quotes{display:grid;gap:20px}
+blockquote{margin:0;padding-left:16px;border-left:3px solid var(--accent);font:600 1.7rem/1.3 var(--hand);overflow-wrap:anywhere}
+blockquote cite{display:block;font:600 .9rem var(--body);font-style:normal;color:var(--muted);margin-top:4px}
+
+/* Cartas em envelope */
+.cartas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:22px;align-items:start}
+.carta{min-width:0}
+.env{position:relative;display:block;width:100%;min-height:118px;padding:58px 18px 16px;border:0;border-radius:10px;background:linear-gradient(160deg,#f6e8c8,#e6cf9f);color:#1d2440;text-align:left;cursor:pointer;overflow:hidden;box-shadow:0 8px 18px #0003;perspective:600px;font:inherit}
+.env:hover{box-shadow:0 10px 22px #0004}
+.aba{position:absolute;left:0;right:0;top:0;height:58px;background:#dcc088;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:50% 0;transition:transform .55s ease;z-index:1}
+.env[aria-expanded="true"] .aba{transform:rotateX(180deg)}
+.selo{position:absolute;left:50%;top:42px;width:28px;height:28px;margin-left:-14px;border-radius:50%;background:#b3243b;color:#ffd05a;display:grid;place-items:center;font-size:.8rem;z-index:3;box-shadow:0 2px 6px #0004}
+.para{position:relative;display:block;z-index:2;font:600 1.4rem/1.2 var(--hand);overflow-wrap:anywhere}
+.papel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s ease}
+.carta.aberta .papel{grid-template-rows:1fr}
+.papelInt{overflow:hidden;min-height:0}
+.nota{margin:10px 0 0;background:var(--card);color:var(--ink);border-radius:10px;padding:16px 18px;font:600 1.4rem/1.35 var(--hand);box-shadow:0 6px 14px #0002;overflow-wrap:anywhere}
+
+/* Quiz */
+.placar{font-weight:600;color:var(--muted);margin:0 0 18px}
+.q{margin-bottom:24px}.q p{font-weight:600;margin:0 0 8px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{font:inherit;color:var(--fg);background:transparent;border:1px solid var(--line);border-radius:99px;padding:8px 16px;cursor:pointer}
+.opts button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.res{min-height:1.6em;margin:6px 0 0;color:var(--muted)}
+
+/* Planos */
+.plans{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.plans label{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:6px;padding:10px 14px;cursor:pointer}
+.plans input{margin-top:6px;accent-color:var(--accent);width:18px;height:18px;flex:none}
+.plans input:checked+span{text-decoration:line-through;color:var(--muted)}
+
+/* Mensagem final */
+.final{margin-top:16px;border:2px dashed var(--line);border-radius:14px;padding:26px 20px;text-align:center;background:var(--card);color:var(--ink)}
+.final h2{margin:0 0 10px;font-size:1.6rem;color:var(--ink)}
+.finalTexto{margin:0;font:600 1.55rem/1.35 var(--hand);overflow-wrap:anywhere}
+.assina{margin:14px 0 0;font:800 1.25rem/1.2 var(--display);color:#b3243b}
+
+/* Botão da música */
+#musicbtn{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:30;font:600 .85rem var(--body);color:var(--fg);background:var(--bg);border:1.5px solid var(--line);border-radius:99px;padding:10px 16px;cursor:pointer;box-shadow:0 6px 16px #0003}
+#musicbtn.tocar{border-color:var(--accent);color:var(--accent)}
+
+/* Foco visível */
+button:focus-visible,summary:focus-visible,input:focus-visible,nav a:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.pol:focus-visible,.env:focus-visible,dialog#lb button:focus-visible{outline-color:#b3243b}
+
+/* Lightbox */
+dialog#lb{border:0;padding:14px;background:var(--card);color:var(--ink);font-family:var(--body);width:min(94vw,900px);max-width:94vw;max-height:94dvh;border-radius:12px;box-shadow:0 20px 60px #0008;overflow:auto;overscroll-behavior:contain}
+dialog#lb::backdrop{background:#050a18e6}
+.lbTopo{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.lbCont{font:600 .9rem var(--body);color:#56617e}
+.lbfechar,.lbseta{font:600 .95rem var(--body);color:#1d2440;background:#fff;border:1px solid #b9c0d0;border-radius:99px;padding:10px 16px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;line-height:1.2}
+.lbfechar:hover,.lbseta:hover{background:#eef2f8}
+.lbpalco{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;min-height:44vh}
+.lbmid{order:1;flex:1 1 100%;min-width:0;min-height:40vh;display:grid;place-items:center;touch-action:pan-y}
+.lbmid img,.lbmid video{display:block;max-width:100%;max-height:72vh;width:auto;height:auto;object-fit:contain;border-radius:4px}
+.lbmid video{background:#000}
+.lbseta.prev{order:2;flex:1 1 0}
+.lbseta.next{order:3;flex:1 1 0}
+.lbpe{margin:10px 4px 0;text-align:center;font:600 1.5rem/1.25 var(--hand);color:#1d2440;overflow-wrap:anywhere}
+@media (min-width:700px){
+  .lbmid{order:2;flex:1 1 0}
+  .lbseta.prev{order:1;flex:0 0 auto}
+  .lbseta.next{order:3;flex:0 0 auto}
+}
+
+/* Filme das memórias: abre depois do presente, fotos com animação e música */
+#cine{position:fixed;inset:0;z-index:55;background:#0a0f1e;color:#fff;overflow:hidden;font-family:var(--body)}
+#cine::before{content:"";position:absolute;inset:0;z-index:0;background:radial-gradient(ellipse at 50% 38%,#23326a 0%,#0b1226 58%,#04060d 100%)}
+#cine::after{content:"";position:absolute;inset:0;z-index:5;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,transparent 42%,#000b 100%)}
+.cinePalco{position:absolute;inset:0;z-index:2;overflow:hidden;cursor:pointer}
+.slide{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden}
+.slide.sai{opacity:0;transform:scale(1.04);transition:opacity .55s ease,transform .55s ease}
+.slideBg{position:absolute;inset:-8%;z-index:0;opacity:.5;filter:blur(34px) saturate(1.25);transform:scale(1.15)}
+.slideBg img{width:100%;height:100%;object-fit:cover;display:block}
+.slideMolde{position:relative;z-index:1;display:grid;place-items:center;max-width:100%;transform-origin:50% 50%;will-change:transform,opacity}
+.slideMolde img{display:block;width:auto;height:auto;max-width:min(92vw,900px);max-height:calc(100dvh - 150px);object-fit:contain;border-radius:10px;background:#0a0f1e;box-shadow:0 24px 70px #000b,0 0 0 1px #ffffff26;animation-duration:3.6s;animation-timing-function:linear;animation-fill-mode:both;will-change:transform}
+.slide.vPop .slideMolde{animation:cPop .9s cubic-bezier(.2,.8,.25,1) both}
+.slide.vLeft .slideMolde{animation:cLeft 1s cubic-bezier(.2,.8,.25,1) both}
+.slide.vRight .slideMolde{animation:cRight 1s cubic-bezier(.2,.8,.25,1) both}
+.slide.vUp .slideMolde{animation:cUp 1s cubic-bezier(.2,.8,.25,1) both}
+.slide.vDrop .slideMolde{animation:cDrop 1.05s cubic-bezier(.25,.9,.3,1.08) both}
+.slide.vFlip .slideMolde{animation:cFlip 1s cubic-bezier(.2,.8,.25,1) both}
+.slide.vSimples .slideMolde,.slide.vSimples .slideTit{animation:cFade .5s ease both}
+.slide.k1 .slideMolde img{animation-name:kb1}
+.slide.k2 .slideMolde img{animation-name:kb2}
+.slide.k3 .slideMolde img{animation-name:kb3}
+.slide.k4 .slideMolde img{animation-name:kb4}
+#cine.pausado .slideMolde,#cine.pausado .slideMolde img{animation-play-state:paused}
+@keyframes cFade{from{opacity:0}to{opacity:1}}
+@keyframes cTit{from{opacity:0;transform:translateY(22px) scale(.96);letter-spacing:.06em}to{opacity:1;transform:none;letter-spacing:normal}}
+@keyframes cPop{0%{opacity:0;transform:scale(.7) rotate(-4deg);filter:blur(10px)}60%{opacity:1;filter:blur(0)}100%{opacity:1;transform:scale(1) rotate(0)}}
+@keyframes cLeft{0%{opacity:0;transform:translateX(-46vw) rotate(-10deg) scale(1.08)}100%{opacity:1;transform:none}}
+@keyframes cRight{0%{opacity:0;transform:translateX(46vw) rotate(10deg) scale(1.08)}100%{opacity:1;transform:none}}
+@keyframes cUp{0%{opacity:0;transform:translateY(26vh) rotate(6deg) scale(.88)}100%{opacity:1;transform:none}}
+@keyframes cDrop{0%{opacity:0;transform:translateY(-30vh) rotate(-15deg) scale(.82)}70%{opacity:1;transform:translateY(1.5vh) rotate(2.5deg) scale(1.02)}100%{opacity:1;transform:none}}
+@keyframes cFlip{0%{opacity:0;transform:perspective(900px) rotateY(72deg) scale(.82)}100%{opacity:1;transform:none}}
+@keyframes kb1{from{transform:scale(1.03) translate(0,0)}to{transform:scale(1.15) translate(-1.5%,-1.2%)}}
+@keyframes kb2{from{transform:scale(1.15) translate(1.2%,1%)}to{transform:scale(1.03) translate(0,0)}}
+@keyframes kb3{from{transform:scale(1.04) translate(-1.5%,.6%)}to{transform:scale(1.15) translate(1.5%,-.6%)}}
+@keyframes kb4{from{transform:scale(1.15) translate(1.2%,-1%)}to{transform:scale(1.04) translate(-1%,1%)}}
+.slideTit{position:relative;z-index:1;text-align:center;padding:0 18px;max-width:24ch}
+.slideTit h2{font:800 clamp(2.3rem,10vw,4.6rem)/1.05 var(--display);margin:0 0 16px;color:#fff;text-shadow:0 8px 34px #000a;overflow-wrap:anywhere}
+.slideTit p{font:600 clamp(1.3rem,4.8vw,1.9rem)/1.35 var(--hand);color:#ffd98a;margin:0}
+.cineCont{position:absolute;top:max(20px,env(safe-area-inset-top,0px));left:max(18px,env(safe-area-inset-left,0px));z-index:8;font:600 .82rem/1 var(--body);color:#ffffffb0;letter-spacing:.05em;font-variant-numeric:tabular-nums}
+.cineSair{position:absolute;top:max(10px,env(safe-area-inset-top,0px));right:max(12px,env(safe-area-inset-right,0px));z-index:8;font:600 .85rem var(--body);color:#fff;background:#ffffff1c;border:1px solid #ffffff45;border-radius:99px;padding:10px 16px;cursor:pointer;backdrop-filter:blur(6px)}
+.cineSair:hover{background:#ffffff30}
+.cineCtrls{position:absolute;left:0;right:0;bottom:0;z-index:8;display:flex;align-items:center;gap:10px;padding:22px max(14px,env(safe-area-inset-right,0px)) max(14px,env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px));background:linear-gradient(transparent,#000b)}
+.cineBtn{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:600 1.05rem/1 var(--body);color:#fff;background:#ffffff1f;border:1px solid #ffffff47;cursor:pointer;padding:0}
+.cineBtn:hover{background:#ffffff36}
+.cineBtn.off{opacity:.45}
+.cineAnt,.cineSeg{font-size:1.5rem;line-height:1;padding-bottom:4px}
+.cineBarra{flex:1;min-width:40px;height:4px;border-radius:99px;background:#ffffff33;overflow:hidden}
+.cineBarra i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffd05a,#ff6b7d);border-radius:99px}
+#cineFim{position:absolute;inset:0;z-index:6;display:grid;place-content:start center;justify-items:center;gap:12px;text-align:center;padding:84px 24px 140px;background:radial-gradient(ellipse at 50% 40%,#1d2b5ce6,#050812f5);animation:cFade .9s ease both;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.cineFimTit{font:800 clamp(2rem,8vw,3.4rem)/1.1 var(--display);margin:0;color:#fff;overflow-wrap:anywhere}
+.cineFimTxt{font:600 clamp(1.4rem,5vw,2rem)/1.4 var(--hand);color:#ffe2a6;margin:0;max-width:26ch;overflow-wrap:anywhere}
+.cineFimAss{font:800 1.2rem var(--display);color:#fff;margin:4px 0 10px}
+.cineFimBtns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.cineVer,.cineRever{font:600 1rem var(--body);border-radius:99px;padding:13px 26px;cursor:pointer}
+.cineVer{color:#1a0a10;background:#ffd05a;border:0}
+.cineRever{color:#fff;background:#ffffff1c;border:1px solid #ffffff45}
+#cine button:focus-visible{outline:3px solid #ffd05a;outline-offset:2px}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .lights i,.presenteBtn{animation:none}
+  #presente,.tampa,.laco,.caixa,.aba,.papel,.pol,.titulobtn{transition:none}
+  .slide,#cineFim{animation:none}
+  #snow{display:none}
+}
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<!-- Ecrã inicial: o presente. Tem sempre um botão visível para saltar. -->
+<div id="presente" role="dialog" aria-modal="true" aria-labelledby="presTitulo">
+  <button type="button" class="saltar" id="saltar">Saltar</button>
+  <p class="presTitulo" id="presTitulo">Temos um presente para ti</p>
+  <button type="button" class="presenteBtn" id="giftbtn" aria-label="Abrir o presente">
+    <span class="caixa"></span>
+    <span class="tampa"></span>
+    <span class="laco" aria-hidden="true"><i></i><i></i><b></b></span>
+  </button>
+  <p class="presSub" id="presDica">Toca na caixa para abrir.</p>
+</div>
+
+<main>
+<div class="lights" aria-hidden="true"></div>
+<h1><button type="button" class="titulobtn" id="titulo" title="Segredo: toca aqui"></button></h1>
+<p class="lead" id="intro"></p>
+<div class="count" id="count"></div>
+<nav aria-label="Secções">
+<a href="#numeros">Números</a><a href="#album">Álbum</a><a href="#aventuras">Aventuras</a><a href="#premios">Prémios</a><a href="#frases">Frases</a><a href="#cartas">Mensagens</a><a href="#quiz">Quiz</a><a href="#planos">2027</a>
+</nav>
+<div class="controles">
+<button class="snowbtn" id="snowbtn" type="button" aria-pressed="true">Neve: ligada</button>
+</div>
+
+<!-- TODO: dados reais em SITE.numeros -->
+<h2 id="numeros">O grupo em números</h2>
+<div class="stats" id="stats"></div>
+
+<!-- Álbum: fotos e vídeos otimizados em ./fotos, listados em SITE.album -->
+<h2 id="album">O nosso álbum</h2>
+<div id="albumbox"></div>
+
+<!-- TODO: sítios reais em SITE.aventuras -->
+<h2 id="aventuras">Mapa das nossas aventuras</h2>
+<div id="aventurasbox"></div>
+
+<!-- TODO: prémios reais em SITE.premios -->
+<h2 id="premios">Os prémios do grupo</h2>
+<div class="awards" id="awards"></div>
+
+<!-- TODO: frases reais em SITE.frases -->
+<h2 id="frases">Frases que ficaram para a história</h2>
+<div class="quotes" id="quotes"></div>
+
+<!-- TODO: uma carta por amigo em SITE.cartas (máx. 4 frases cada) -->
+<h2 id="cartas">Uma mensagem para cada um</h2>
+<div id="cartasbox" class="cartas"></div>
+
+<!-- TODO: 8 a 10 perguntas reais em SITE.quiz -->
+<h2 id="quiz">Quem se lembra?</h2>
+<div id="quizbox"></div>
+
+<!-- TODO: planos reais para 2027 em SITE.planos -->
+<h2 id="planos">O que vamos fazer em 2027</h2>
+<ul class="plans" id="plans"></ul>
+
+<!-- Mensagem especial para o grupo todo -->
+<section id="fim" aria-labelledby="fimTitulo">
+  <div class="final">
+    <h2 id="fimTitulo"></h2>
+    <p class="finalTexto" id="finalTexto"></p>
+    <p class="assina" id="assina"></p>
+  </div>
+</section>
+</main>
+
+<!-- Música: só aparece se SITE.musica tiver um ficheiro -->
+<button id="musicbtn" type="button" aria-pressed="false" hidden>♪ Música</button>
+
+<!-- Lightbox do álbum: foto inteira, setas, teclado ← → e deslizar com o dedo -->
+<dialog id="lb" aria-label="Fotografia ampliada">
+  <div class="lbTopo"><span class="lbCont" id="lbcont" aria-live="polite"></span><button type="button" class="lbfechar" id="lbfechar">✕ Fechar</button></div>
+  <div class="lbpalco">
+    <button type="button" class="lbseta prev" id="lbprev">← Anterior</button>
+    <div class="lbmid" id="lbm"></div>
+    <button type="button" class="lbseta next" id="lbnext">Seguinte →</button>
+  </div>
+  <p class="lbpe" id="lbc"></p>
+</dialog>
+
+<!-- Filme das memórias: abre depois do presente. Ecrã inteiro, fotos com animação e música. -->
+<div id="cine" hidden role="dialog" aria-modal="true" aria-label="Filme das nossas memórias">
+  <span class="cineCont" id="cineCont"></span>
+  <button type="button" class="cineSair" id="cineSair">Saltar filme</button>
+  <div class="cinePalco" id="cinePalco"></div>
+  <div id="cineFim" hidden>
+    <p class="cineFimTit" id="cineFimTit"></p>
+    <p class="cineFimTxt" id="cineFimTxt"></p>
+    <p class="cineFimAss" id="cineFimAss"></p>
+    <div class="cineFimBtns"><button type="button" class="cineVer" id="cineVer">Ver o site</button><button type="button" class="cineRever" id="cineRever">↺ Rever o filme</button></div>
+  </div>
+  <div class="cineCtrls">
+    <button type="button" class="cineBtn" id="cinePlay" aria-label="Pausa">❚❚</button>
+    <button type="button" class="cineBtn cineAnt" id="cineAnt" aria-label="Anterior">‹</button>
+    <div class="cineBarra" aria-hidden="true"><i id="cineProg"></i></div>
+    <button type="button" class="cineBtn cineSeg" id="cineSeg" aria-label="Seguinte">›</button>
+    <button type="button" class="cineBtn" id="cineMus" aria-label="Música" aria-pressed="true" hidden>♪</button>
+  </div>
+</div>
+
+<script>
+// TUDO O QUE É PARA PERSONALIZAR ESTÁ AQUI.
+// Os campos assinalados com TODO ainda não têm os dados reais do grupo.
+const SITE = {
+  titulo: "As nossas memórias",
+  intro: "Os momentos que vivemos juntos, guardados num só sítio. Feliz Natal, malta!",
+  // Ecrã inicial "Abrir o presente"
+  presente: { titulo: "Temos um presente para ti", dica: "Toca na caixa para abrir.", botao: "Abrir o presente", saltar: "Saltar" },
+  // Música de fundo (toca no filme e no botão do site). Para trocar, substitui ./musica/natal.mp3 ou escreve aqui outro caminho. Se ficar vazio, não há música.
+  musica: "musica/natal.mp3",
+  numeros: [
+    // TODO: substituir cada "—" pelo número real do grupo
+    {n:"—", t:"anos de amizade"},
+    {n:"—", t:"saídas juntos"},
+    {n:"—", t:"mensagens no grupo por semana"},
+    {n:"—", t:"grupo inseparável"}
+  ],
+  album: [
+    // TODO: dividir por anos e escrever legendas. Fotos e vídeos já otimizados em ./fotos.
+    {ano:"", fotos:[
+      {src:"fotos/foto-001.jpg"},
+      {src:"fotos/foto-002.jpg"},
+      {src:"fotos/foto-003.jpg"},
+      {src:"fotos/foto-004.jpg"},
+      {src:"fotos/foto-005.jpg"},
+      {src:"fotos/foto-006.jpg"},
+      {src:"fotos/foto-007.jpg"},
+      {src:"fotos/foto-008.jpg"},
+      {src:"fotos/foto-009.jpg"},
+      {src:"fotos/foto-010.jpg"},
+      {src:"fotos/foto-011.jpg"},
+      {src:"fotos/foto-012.jpg"},
+      {src:"fotos/foto-013.jpg"},
+      {src:"fotos/foto-014.jpg"},
+      {src:"fotos/foto-015.jpg"},
+      {src:"fotos/foto-016.jpg"},
+      {src:"fotos/foto-017.jpg"},
+      {src:"fotos/foto-018.jpg"},
+      {src:"fotos/foto-019.jpg"},
+      {src:"fotos/foto-020.jpg"},
+      {src:"fotos/foto-021.jpg"},
+      {src:"fotos/foto-022.jpg"},
+      {src:"fotos/foto-023.jpg"},
+      {src:"fotos/foto-024.jpg"},
+      {src:"fotos/foto-025.jpg"},
+      {src:"fotos/foto-026.jpg"},
+      {src:"fotos/foto-027.jpg"},
+      {src:"fotos/foto-028.jpg"},
+      {src:"fotos/foto-029.jpg"},
+      {src:"fotos/foto-030.jpg"},
+      {src:"fotos/foto-031.jpg"},
+      {src:"fotos/foto-032.jpg"},
+      {src:"fotos/foto-033.jpg"},
+      {src:"fotos/foto-034.jpg"},
+      {src:"fotos/foto-035.jpg"},
+      {src:"fotos/foto-036.jpg"},
+      {src:"fotos/foto-037.jpg"},
+      {src:"fotos/foto-038.jpg"},
+      {src:"fotos/foto-039.jpg"},
+      {src:"fotos/foto-040.jpg"},
+      {src:"fotos/foto-041.jpg"},
+      {src:"fotos/foto-042.jpg"},
+      {src:"fotos/foto-043.jpg"},
+      {src:"fotos/foto-044.jpg"},
+      {src:"fotos/foto-045.jpg"},
+      {src:"fotos/foto-046.jpg"},
+      {src:"fotos/foto-047.jpg"},
+      {src:"fotos/foto-048.jpg"},
+      {src:"fotos/foto-049.jpg"},
+      {src:"fotos/foto-050.jpg"},
+      {src:"fotos/foto-051.jpg"},
+      {src:"fotos/foto-052.jpg"},
+      {src:"fotos/foto-053.jpg"},
+      {src:"fotos/foto-054.jpg"},
+      {src:"fotos/foto-055.jpg"},
+      {src:"fotos/foto-056.jpg"},
+      {src:"fotos/foto-057.jpg"},
+      {src:"fotos/foto-058.jpg"},
+      {src:"fotos/foto-059.jpg"},
+      {src:"fotos/foto-060.jpg"},
+      {src:"fotos/foto-061.jpg"},
+      {src:"fotos/foto-062.jpg"},
+      {src:"fotos/foto-063.jpg"},
+      {src:"fotos/foto-064.jpg"},
+      {src:"fotos/foto-065.jpg"},
+      {src:"fotos/foto-066.jpg"},
+      {src:"fotos/foto-067.jpg"},
+      {src:"fotos/foto-068.jpg"},
+      {src:"fotos/foto-069.jpg"},
+      {src:"fotos/foto-070.jpg"},
+      {src:"fotos/foto-071.jpg"},
+      {src:"fotos/foto-072.jpg"},
+      {src:"fotos/foto-073.jpg"},
+      {src:"fotos/foto-074.jpg"},
+      {src:"fotos/foto-075.jpg"},
+      {src:"fotos/foto-076.jpg"},
+      {src:"fotos/foto-077.jpg"},
+      {src:"fotos/foto-078.jpg"},
+      {src:"fotos/foto-079.jpg"},
+      {src:"fotos/foto-080.jpg"},
+      {src:"fotos/foto-081.jpg"},
+      {src:"fotos/foto-082.jpg"},
+      {src:"fotos/foto-083.jpg"},
+      {src:"fotos/foto-084.jpg"},
+      {src:"fotos/foto-085.jpg"},
+      {src:"fotos/foto-086.jpg"},
+      {src:"fotos/foto-087.jpg"},
+      {src:"fotos/foto-088.jpg"},
+      {src:"fotos/foto-089.jpg"},
+      {src:"fotos/foto-090.jpg"},
+      {src:"fotos/foto-091.jpg"},
+      {src:"fotos/foto-092.jpg"},
+      {src:"fotos/foto-093.jpg"},
+      {src:"fotos/foto-094.jpg"},
+      {src:"fotos/foto-095.jpg"},
+      {src:"fotos/foto-096.jpg"},
+      {src:"fotos/foto-097.jpg"},
+      {src:"fotos/foto-098.jpg"},
+      {src:"fotos/foto-099.jpg"},
+      {src:"fotos/foto-100.jpg"},
+      {src:"fotos/foto-101.jpg"},
+      {src:"fotos/foto-102.jpg"},
+      {src:"fotos/foto-103.jpg"},
+      {src:"fotos/foto-104.jpg"},
+      {src:"fotos/foto-105.jpg"},
+      {src:"fotos/foto-106.jpg"},
+      {src:"fotos/foto-107.jpg"},
+      {src:"fotos/foto-108.jpg"},
+      {src:"fotos/foto-109.jpg"},
+      {src:"fotos/foto-110.jpg"},
+      {src:"fotos/foto-111.jpg"},
+      {src:"fotos/foto-112.jpg"},
+      {src:"fotos/foto-113.jpg"},
+      {src:"fotos/foto-114.jpg"},
+      {src:"fotos/foto-115.jpg"},
+      {src:"fotos/foto-116.jpg"},
+      {src:"fotos/foto-117.jpg"},
+      {src:"fotos/foto-118.jpg"},
+      {src:"fotos/foto-119.jpg"},
+      {src:"fotos/foto-120.jpg"},
+      {src:"fotos/foto-121.jpg"},
+      {src:"fotos/foto-122.jpg"},
+      {src:"fotos/foto-123.jpg"},
+      {src:"fotos/foto-124.jpg"},
+      {src:"fotos/foto-125.jpg"},
+      {src:"fotos/foto-126.jpg"},
+      {src:"fotos/foto-127.jpg"},
+      {src:"fotos/foto-128.jpg"},
+      {src:"fotos/foto-129.jpg"},
+      {src:"fotos/foto-130.jpg"},
+      {src:"fotos/video-001.mp4", video:true},
+      {src:"fotos/video-002.mp4", video:true},
+      {src:"fotos/video-003.mp4", video:true},
+      {src:"fotos/video-004.mp4", video:true},
+      {src:"fotos/video-005.mp4", video:true},
+      {src:"fotos/video-006.mp4", video:true},
+      {src:"fotos/video-007.mp4", video:true},
+      {src:"fotos/video-008.mp4", video:true},
+      {src:"fotos/video-009.mp4", video:true},
+      {src:"fotos/video-010.mp4", video:true},
+      {src:"fotos/video-011.mp4", video:true},
+      {src:"fotos/video-012.mp4", video:true},
+      {src:"fotos/video-013.mp4", video:true},
+      {src:"fotos/video-014.mp4", video:true},
+      {src:"fotos/video-015.mp4", video:true},
+      {src:"fotos/video-016.mp4", video:true}
+    ]}
+  ],
+  // TODO: preencher com os sítios onde estiveram, por ano.
+  // Formato: [{ano:"2025", sitios:["Lisboa", "Porto"]}]
+  aventuras: [],
+  // TODO: um por prémio real. Formato: {p:"Prémio", nome:"Quem ganha", motivo:"Porquê"}
+  premios: [],
+  // TODO: frases reais. Formato: {f:"Frase", q:"Quem disse"}
+  frases: [],
+  // TODO: uma carta por amigo, máx. 4 frases. Formato: {nome:"...", texto:"..."}
+  cartas: [],
+  // TODO: 8 a 10 perguntas reais. Formato: {p:"Pergunta", op:["A","B","C"], certa:0}
+  quiz: [],
+  // TODO: planos reais para 2027
+  planos: [],
+  // Mensagem especial para o grupo todo
+// TODO: substituir "uma de nós" pelo nome da amiga da bobedeira, se quiseres.
+  final: { titulo: "Para o grupo todo", texto: "Senhoras e senhores, chegou ao fim o nosso filme — e que filme! 130 fotos que provam, sem margem para dúvidas, que já passámos por muito e que, milagrosamente, ainda nos aturamos. Uns vídeos que são a prova provada de que a culpa nunca é nossa, ou pelo menos é sempre de alguém que não está presente. E umas quantas memórias que não cabem numa pen nem num telemóvel, mas couberam aqui e, milagre dos milagres, couberam também em nós. Obrigado por rirem comigo, por aturarem as minhas piadas — boas e más — e por estarem lá quando conta, mesmo quando eu não peço. Vocês são, oficialmente e sem recurso, a melhor malta que existe, e não contem a ninguém, mas também já não há muito a esconder. E que a bobedeira de uma de nós — sim, tu sabes quem és — continue a ser património do grupo, porque sem ela isto não era a mesma coisa. Que o próximo ano nos traga mais viagens, mais jantares, mais histórias, menos fotos com os olhos fechados (embora essas sejam as melhores), e que ninguém se perca a caminho de casa. Que haja sempre uma mesa cheia, uma piada idiota no momento certo e alguém a dizer 'já vamos' quando ainda faltam duas horas. Feliz Natal, e comportem-se. Ou não. Preferivelmente não.", assinatura: "Feliz Natal!" }
+};
+
+const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e};
+const $=id=>document.getElementById(id);
+const reduceMotion=matchMedia("(prefers-reduced-motion:reduce)");
+
+for(let i=0;i<14;i++)document.querySelector(".lights").append(el("i"));
+$("titulo").textContent=SITE.titulo;
+$("intro").textContent=SITE.intro;
+
+// Contagem para o Natal (25 de dezembro)
+(function(){
+  const hoje=new Date();hoje.setHours(0,0,0,0);
+  let natal=new Date(hoje.getFullYear(),11,25);
+  const dias=Math.round((natal-hoje)/864e5);
+  $("count").textContent=dias===0?"Hoje é Natal!":dias>0?(dias===1?"Falta 1 dia para o Natal":"Faltam "+dias+" dias para o Natal"):"Feliz Natal!";
+})();
+
+// Números
+for(const s of SITE.numeros||[]){const d=el("div","stat");d.append(el("b","",s.n),el("span","",s.t));$("stats").append(d)}
+
+// Álbum + lightbox
+const midias=[];          // lista plana de todas as fotos e vídeos, por ordem
+let lbIdx=0,vidAtual=null;
+const lb=$("lb"),lbm=$("lbm"),lbc=$("lbc"),lbcont=$("lbcont"),lbprev=$("lbprev"),lbnext=$("lbnext");
+
+function mostraLb(){
+  const f=midias[lbIdx];if(!f)return;
+  if(vidAtual){vidAtual.pause();vidAtual=null}
+  let m;
+  if(f.video){
+    m=document.createElement("video");m.src=f.src;m.controls=true;m.playsInline=true;m.setAttribute("playsinline","");m.preload="metadata";vidAtual=m;
+  }else{
+    m=document.createElement("img");m.src=f.src;m.alt=f.legenda||"Foto "+(lbIdx+1);m.decoding="async";
+  }
+  lbm.replaceChildren(m);
+  lbc.textContent=f.legenda||"";
+  lbcont.textContent=(lbIdx+1)+" / "+midias.length+(f.ano?" · "+f.ano:"");
+  const varias=midias.length>1;
+  lbprev.hidden=!varias;lbnext.hidden=!varias;
+}
+function limparLb(){if(vidAtual){vidAtual.pause();vidAtual=null}lbm.replaceChildren()}
+function fecharLb(){lb.close();limparLb()}
+function abrirLb(i){lbIdx=i;mostraLb();if(!lb.open)lb.showModal()}
+function andarLb(d){if(midias.length<2)return;lbIdx=(lbIdx+d+midias.length)%midias.length;mostraLb()}
+lbprev.addEventListener("click",()=>andarLb(-1));
+lbnext.addEventListener("click",()=>andarLb(1));
+$("lbfechar").addEventListener("click",fecharLb);
+lb.addEventListener("click",e=>{if(e.target===lb)fecharLb()});
+lb.addEventListener("close",limparLb);
+document.addEventListener("keydown",e=>{
+  if(!lb.open)return;
+  if(e.key==="ArrowRight"){e.preventDefault();andarLb(1)}
+  else if(e.key==="ArrowLeft"){e.preventDefault();andarLb(-1)}
+});
+// Deslizar com o dedo no telemóvel (esquerda = seguinte, direita = anterior)
+let tx=0,ty=0,tt=0;
+lbm.addEventListener("touchstart",e=>{
+  if(e.touches.length!==1||e.target.closest("video"))return;
+  tx=e.touches[0].clientX;ty=e.touches[0].clientY;tt=Date.now();
+},{passive:true});
+lbm.addEventListener("touchend",e=>{
+  if(!lb.open||e.target.closest("video"))return;
+  const t=e.changedTouches[0],dx=t.clientX-tx,dy=t.clientY-ty;
+  if(Date.now()-tt>700)return;
+  if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.2)andarLb(dx<0?1:-1);
+},{passive:true});
+
+for(const g of SITE.album||[]){
+  const fotos=(g.fotos||[]).filter(f=>f&&f.src);
+  if(!fotos.length)continue;
+  const grid=el("div","grid");
+  for(const f of fotos){
+    const idx=midias.length;midias.push({src:f.src,legenda:f.legenda||"",video:!!f.video,ano:g.ano});
+    const b=el("button","pol");b.type="button";b.setAttribute("aria-label","Ampliar: "+(f.legenda||"foto"));
+    const m=el("span","media"+(f.video?" vid":""));
+    if(f.video){
+      const v=document.createElement("video");v.src=f.src+"#t=0.1";v.muted=true;v.playsInline=true;v.setAttribute("playsinline","");v.preload="metadata";v.tabIndex=-1;m.append(v);
+    }else{
+      const im=document.createElement("img");im.src=f.src;im.alt=f.legenda||"Foto "+(idx+1);im.loading="lazy";im.decoding="async";m.append(im);
+    }
+    b.append(m,el("span","cap",f.legenda||""));
+    b.addEventListener("click",()=>abrirLb(idx));
+    grid.append(b);
+  }
+  if(g.ano)$("albumbox").append(el("h3","year",g.ano));
+  $("albumbox").append(grid);
+}
+if(!midias.length)$("albumbox").append(el("p","vazio","Ainda sem fotos. Coloca os ficheiros em ./fotos e preenche a lista album no SITE."));
+
+// Mapa das nossas aventuras
+const avBox=$("aventurasbox");
+if(!(SITE.aventuras||[]).length)avBox.append(el("p","vazio","O mapa ainda está por preencher."));
+else{
+  const ol=el("ol","mapa");
+  for(const g of SITE.aventuras){
+    const li=el("li","mapaAno");
+    li.append(el("h3","",g.ano));
+    const ul=el("ul","lugares");
+    for(const s of g.sitios||[])ul.append(el("li","",s));
+    li.append(ul);ol.append(li);
+  }
+  avBox.append(ol);
+}
+
+// Prémios
+const awBox=$("awards");
+if(!(SITE.premios||[]).length)awBox.append(el("p","vazio","Os prémios ainda estão por anunciar."));
+else for(const a of SITE.premios){const d=el("div","award");d.append(el("small","","Prémio"),el("h3","",a.p),el("b","",a.nome),el("p","",a.motivo));awBox.append(d)}
+
+// Frases
+const qBox=$("quotes");
+if(!(SITE.frases||[]).length)qBox.append(el("p","vazio","As frases ainda estão por recolher."));
+else for(const q of SITE.frases){const b=el("blockquote","","“"+q.f+"”");b.append(el("cite","",q.q));qBox.append(b)}
+
+// Mensagens: cada amigo abre a sua carta com efeito de envelope
+const cartasBox=$("cartasbox");
+if(!(SITE.cartas||[]).length)cartasBox.append(el("p","vazio","As mensagens ainda estão por escrever."));
+else SITE.cartas.forEach((c,i)=>{
+  const d=el("div","carta");
+  const b=el("button","env");b.type="button";b.setAttribute("aria-expanded","false");b.setAttribute("aria-controls","papel"+i);
+  const aba=el("span","aba");aba.setAttribute("aria-hidden","true");
+  const selo=el("span","selo");selo.setAttribute("aria-hidden","true");selo.textContent="★";
+  b.append(aba,selo,el("span","para","Para: "+c.nome));
+  const p=el("div","papel");p.id="papel"+i;
+  const pi=el("div","papelInt");pi.append(el("p","nota",c.texto));
+  p.append(pi);
+  b.addEventListener("click",()=>{const aberta=d.classList.toggle("aberta");b.setAttribute("aria-expanded",aberta?"true":"false")});
+  d.append(b,p);cartasBox.append(d);
+});
+
+// Quiz
+const qz=SITE.quiz||[];
+if(!qz.length)$("quizbox").append(el("p","vazio","O quiz ainda está por escrever."));
+else{
+  const placar=el("p","placar","Acertos: 0 de "+qz.length);placar.setAttribute("aria-live","polite");
+  $("quizbox").append(placar);
+  let acertos=0;const certas=new Set();
+  qz.forEach((q,qi)=>{
+    const box=el("div","q"),opts=el("div","opts"),res=el("p","res");res.setAttribute("aria-live","polite");
+    (q.op||[]).forEach((o,i)=>{
+      const b=el("button","",o);b.type="button";b.setAttribute("aria-pressed","false");
+      b.onclick=()=>{
+        [...opts.children].forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));
+        const certa=i===q.certa;
+        if(certa&&!certas.has(qi)){certas.add(qi);acertos++;placar.textContent="Acertos: "+acertos+" de "+qz.length}
+        res.textContent=certa?"Acertaste!":"Quase. Tenta outra vez.";
+      };
+      opts.append(b);
+    });
+    box.append(el("p","",q.p),opts,res);$("quizbox").append(box);
+  });
+}
+
+// Planos para 2027 (lista que cada um pode ir riscando)
+const pl=SITE.planos||[];
+if(!pl.length){const li=el("li");li.append(el("p","vazio","Os planos para 2027 ainda estão por combinar."));$("plans").append(li)}
+else pl.forEach((p,i)=>{const li=el("li"),l=el("label"),c=el("input");c.type="checkbox";c.id="plano"+i;l.append(c,el("span","",p));li.append(l);$("plans").append(li)});
+
+// Mensagem final para o grupo
+$("fimTitulo").textContent=SITE.final.titulo;
+$("finalTexto").textContent=SITE.final.texto;
+$("assina").textContent=SITE.final.assinatura;
+
+// Confetti (segredo: tocar no título)
+(function(){
+  const cv=$("confetti"),ctx=cv.getContext("2d");
+  const cores=["#ffc44d","#ff6b7d","#5fd3a6","#ffffff","#b3243b"];
+  let ps=[],raf=0;
+  function size(){const r=devicePixelRatio||1;cv.width=innerWidth*r;cv.height=innerHeight*r;ctx.setTransform(r,0,0,r,0,0)}
+  function passo(){
+    const w=innerWidth,h=innerHeight;
+    ctx.clearRect(0,0,w,h);
+    ps=ps.filter(p=>p.y<h+40);
+    for(const p of ps){
+      p.vy+=0.09;p.x+=p.vx+Math.sin(p.rot)*0.7;p.y+=p.vy;p.rot+=p.vr;
+      ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);ctx.globalAlpha=p.a;ctx.fillStyle=p.c;
+      if(p.forma)ctx.fillRect(-p.s/2,-p.s/3,p.s,p.s*0.66);
+      else{ctx.beginPath();ctx.arc(0,0,p.s/2,0,6.3);ctx.fill()}
+      ctx.restore();
+    }
+    if(ps.length)raf=requestAnimationFrame(passo);else{raf=0;ctx.clearRect(0,0,innerWidth,innerHeight)}
+  }
+  window.dispararConfetti=function(origem){
+    if(reduceMotion.matches)return;
+    if(!cv.width)size();
+    const o=origem&&origem.getBoundingClientRect?origem.getBoundingClientRect():null;
+    const ox=o?o.left+o.width/2:innerWidth/2,oy=o?o.top+o.height/2:innerHeight*0.3;
+    for(let i=0;i<150;i++)ps.push({x:ox+(Math.random()-.5)*Math.min(innerWidth*0.6,320),y:oy+(Math.random()-.5)*20,vx:(Math.random()-.5)*6,vy:-4-Math.random()*7,rot:Math.random()*6,vr:(Math.random()-.5)*0.35,s:6+Math.random()*8,c:cores[i%cores.length],a:0.95,forma:i%3!==0});
+    if(!raf)raf=requestAnimationFrame(passo);
+  };
+  addEventListener("resize",()=>{if(raf)size()});
+  $("titulo").addEventListener("click",()=>dispararConfetti($("titulo")));
+})();
+
+// Música de fundo: um só leitor para o filme e para o botão do site. Só toca depois de um clique.
+const Mus=(function(){
+  const src=(SITE.musica||"").trim(),btn=$("musicbtn"),btnCine=$("cineMus");
+  const disponivel=!!src;
+  let audio=null,criado=false;
+  function marca(tocando){
+    btn.setAttribute("aria-pressed",tocando?"true":"false");btn.textContent=tocando?"♪ Música: a tocar":"♪ Música";btn.classList.toggle("tocar",tocando);
+    btnCine.textContent=tocando?"♪":"✕♪";btnCine.setAttribute("aria-pressed",tocando?"true":"false");btnCine.classList.toggle("off",!tocando);
+  }
+  function criar(){if(!criado&&audio){audio.src=src;criado=true}}
+  if(disponivel){
+    audio=new Audio();audio.preload="auto";audio.loop=true;audio.volume=0.55;
+    audio.addEventListener("play",()=>marca(true));
+    audio.addEventListener("pause",()=>marca(false));
+    btn.hidden=false;btnCine.hidden=false;
+    btn.addEventListener("click",()=>{criar();if(audio.paused)audio.play().catch(()=>{btn.textContent="♪ Música indisponível"});else audio.pause()});
+    btnCine.addEventListener("click",()=>alternar());
+    marca(false);
+  }else{btn.hidden=true;btnCine.hidden=true}
+  function alternar(){if(!disponivel)return;criar();if(audio.paused)audio.play().catch(()=>{});else audio.pause()}
+  return{
+    disponivel,tocar(){if(!disponivel)return;criar();audio.play().catch(()=>{})},alternar,
+    get tocando(){return disponivel&&!audio.paused},
+    get pausado(){return disponivel&&audio.paused}
+  };
+})();
+
+// Filme das memórias: título, todas as fotos com animação e cartão final.
+const Cine=(function(){
+  const root=$("cine"),palco=$("cinePalco"),fim=$("cineFim"),cont=$("cineCont"),prog=$("cineProg"),btnPlay=$("cinePlay"),btnAnt=$("cineAnt"),btnSeg=$("cineSeg");
+  const fotos=(SITE.album||[]).flatMap(g=>(g.fotos||[]).filter(f=>f&&f.src&&!f.video).map(f=>f.src));
+  const itens=fotos.length?["titulo",...fotos,"fim"]:["titulo","fim"];
+  const DUR_FOTO=2400,DUR_TIT=3600,ANIMS=["vPop","vLeft","vRight","vUp","vDrop","vFlip"];
+  const principal=document.querySelector("main"),btnSom=$("musicbtn");
+  let i=0,aberto=false,pausado=false,fimMostrado=false,timer=0,restante=0,comecou=0,slideAtual=null,rafProg=0,musicaAtiva=true;
+  const reduz=()=>reduceMotion.matches;
+  function limparSlide(){if(slideAtual){const s=slideAtual;slideAtual=null;s.classList.add("sai");setTimeout(()=>s.remove(),650)}}
+  function novoSlide(cls){const s=el("div","slide "+cls);palco.append(s);slideAtual=s;return s}
+  function atualizaProg(k,frac){prog.style.width=(((k+frac)/itens.length)*100).toFixed(2)+"%"}
+  function mostraTitulo(){
+    const s=novoSlide(reduz()?"vSimples":"vTit"),t=el("div","slideTit");
+    t.append(el("h2","",SITE.titulo),el("p","",SITE.intro));s.append(t);
+    cont.textContent="";atualizaProg(0,0);
+    if(!reduz())dispararConfetti();
+  }
+  function mostraFoto(k){
+    const src=fotos[k];
+    const s=novoSlide(reduz()?"vSimples":ANIMS[k%ANIMS.length]+" k"+(k%4+1));
+    const bg=el("div","slideBg"),bgi=document.createElement("img");bgi.alt="";bgi.src=src;bgi.decoding="async";bg.append(bgi);
+    const molde=el("div","slideMolde"),im=document.createElement("img");im.src=src;im.alt="Foto "+(k+1);im.decoding="async";molde.append(im);
+    s.append(bg,molde);
+    cont.textContent=(k+1)+" / "+fotos.length;
+    atualizaProg(k,0);
+    if(k+1<fotos.length){const p=new Image();p.src=fotos[k+1]}
+  }
+  function mostraFim(){
+    fimMostrado=true;limparSlide();fim.hidden=false;cont.textContent="";prog.style.width="100%";
+    $("cineFimTit").textContent=SITE.final.titulo;$("cineFimTxt").textContent=SITE.final.texto;$("cineFimAss").textContent=SITE.final.assinatura;
+    if(!reduz())dispararConfetti();
+    $("cineVer").focus({preventScroll:true});
+  }
+  function agenda(ms){
+    clearTimeout(timer);restante=ms;comecou=performance.now();
+    if(!pausado)timer=setTimeout(avancar,ms);
+  }
+  function mostra(){
+    limparSlide();fim.hidden=true;fimMostrado=false;
+    const it=itens[i];
+    if(it==="titulo"){mostraTitulo();agenda(DUR_TIT)}
+    else if(it==="fim"){mostraFim()}
+    else{mostraFoto(i-1);agenda(DUR_FOTO)}
+  }
+  function avancar(){
+    if(!aberto||pausado||fimMostrado)return;
+    if(i>=itens.length-1){mostraFim();return}
+    i++;mostra();
+  }
+  function voltar(){
+    if(!aberto)return;
+    if(fimMostrado){fim.hidden=true;fimMostrado=false;i=itens.length-2;mostra();return}
+    if(i>0){i--;mostra()}
+  }
+  function tick(){
+    if(!aberto){rafProg=0;return}
+    if(!pausado&&!fimMostrado&&itens[i]!=="fim"){
+      const dur=i===0?DUR_TIT:DUR_FOTO,passado=performance.now()-comecou;
+      atualizaProg(i,Math.min(1,Math.max(0,1-restante/dur+passado/dur)));
+    }
+    rafProg=requestAnimationFrame(tick);
+  }
+  function pausar(){
+    if(pausado||!aberto||fimMostrado)return;
+    pausado=true;clearTimeout(timer);restante=Math.max(0,restante-(performance.now()-comecou));
+    root.classList.add("pausado");btnPlay.textContent="▶";btnPlay.setAttribute("aria-label","Continuar");
+    musicaAtiva=Mus.tocando;
+    if(Mus.tocando)Mus.alternar();
+  }
+  function continuar(){
+    if(!pausado)return;
+    pausado=false;comecou=performance.now();
+    root.classList.remove("pausado");btnPlay.textContent="❚❚";btnPlay.setAttribute("aria-label","Pausa");
+    timer=setTimeout(avancar,restante);
+    if(musicaAtiva&&Mus.pausado)Mus.tocar();
+  }
+  function abrirCine(){
+    if(aberto)return;
+    aberto=true;i=0;pausado=false;fimMostrado=false;musicaAtiva=Mus.disponivel;root.hidden=false;fim.hidden=true;
+    document.documentElement.classList.add("preso");principal.inert=true;btnSom.inert=true;
+    root.classList.remove("pausado");btnPlay.textContent="❚❚";btnPlay.setAttribute("aria-label","Pausa");
+    mostra();btnPlay.focus({preventScroll:true});
+    if(!rafProg)rafProg=requestAnimationFrame(tick);
+  }
+  function rever(){
+    i=0;pausado=false;fim.hidden=true;fimMostrado=false;
+    root.classList.remove("pausado");btnPlay.textContent="❚❚";btnPlay.setAttribute("aria-label","Pausa");
+    if(Mus.disponivel&&!Mus.tocando){musicaAtiva=true;Mus.tocar()}
+    mostra();
+  }
+  function sair(){
+    if(!aberto)return;
+    aberto=false;clearTimeout(timer);limparSlide();root.hidden=true;fim.hidden=true;
+    root.classList.remove("pausado");document.documentElement.classList.remove("preso");
+    principal.inert=false;btnSom.inert=false;
+    const h=$("titulo");h.focus({preventScroll:true});
+  }
+  btnPlay.addEventListener("click",()=>{pausado?continuar():pausar()});
+  btnAnt.addEventListener("click",voltar);
+  btnSeg.addEventListener("click",avancar);
+  palco.addEventListener("click",avancar);
+  $("cineSair").addEventListener("click",sair);
+  $("cineVer").addEventListener("click",sair);
+  $("cineRever").addEventListener("click",rever);
+  document.addEventListener("keydown",e=>{
+    if(!aberto)return;
+    if(e.key==="ArrowRight"){e.preventDefault();avancar()}
+    else if(e.key==="ArrowLeft"){e.preventDefault();voltar()}
+    else if(e.key===" "||e.key==="Spacebar"){if(e.target.closest&&e.target.closest("button"))return;e.preventDefault();pausado?continuar():pausar()}
+    else if(e.key==="Escape"){sair()}
+  });
+  document.addEventListener("visibilitychange",()=>{if(document.hidden&&aberto&&!pausado)pausar()});
+  return{abrir:abrirCine,sair,rever};
+})();
+function iniciarCine(){Cine.abrir()}
+
+// Ecrã inicial "Abrir o presente": abrir a caixa leva ao filme; "Saltar" vai direito ao site.
+(function(){
+  const pres=$("presente"),btn=$("giftbtn"),saltar=$("saltar"),main=document.querySelector("main"),mus=$("musicbtn");
+  let aberto=false;
+  document.documentElement.classList.add("preso");
+  main.inert=true;mus.inert=true;
+  $("presTitulo").textContent=SITE.presente.titulo;
+  $("presDica").textContent=SITE.presente.dica;
+  btn.setAttribute("aria-label",SITE.presente.botao);
+  saltar.textContent=SITE.presente.saltar;
+  btn.focus({preventScroll:true});
+  function fecharPresente(rapido){
+    pres.classList.add("sai");
+    document.documentElement.classList.remove("preso");
+    main.inert=false;mus.inert=false;
+    setTimeout(()=>{pres.hidden=true},rapido?0:600);
+  }
+  function abrir(skip){
+    if(aberto)return;aberto=true;
+    const rapido=skip||reduceMotion.matches;
+    pres.classList.add("aberto");
+    if(skip){setTimeout(()=>fecharPresente(true),0);return}
+    Mus.tocar();
+    if(!rapido)dispararConfetti();
+    setTimeout(()=>{fecharPresente(false);iniciarCine()},rapido?0:750);
+  }
+  btn.addEventListener("click",()=>abrir(false));
+  saltar.addEventListener("click",()=>abrir(true));
+  document.addEventListener("keydown",e=>{if(!aberto&&e.key==="Escape")abrir(true)});
+})();
+
+// Neve
+(function(){
+  const cv=$("snow"),ctx=cv.getContext("2d");
+  let on=!reduceMotion.matches,flakes=[],w=0,h=0,raf=0;
+  const btn=$("snowbtn");
+  const label=()=>{btn.textContent="Neve: "+(on?"ligada":"desligada");btn.setAttribute("aria-pressed",on?"true":"false")};
+  const size=()=>{const r=devicePixelRatio||1;w=innerWidth;h=innerHeight;cv.width=w*r;cv.height=h*r;ctx.setTransform(r,0,0,r,0,0);
+    flakes=Array.from({length:Math.min(90,Math.round(w/12))},()=>({x:Math.random()*w,y:Math.random()*h,r:1+Math.random()*2.5,v:.4+Math.random()*.9,s:Math.random()*6}))};
+  const draw=()=>{ctx.clearRect(0,0,w,h);if(!on){raf=0;return}
+    ctx.fillStyle=getComputedStyle(document.documentElement).getPropertyValue("--flake")||"#fff";ctx.globalAlpha=.8;
+    for(const f of flakes){f.y+=f.v;f.s+=.02;f.x+=Math.sin(f.s)*.4;if(f.y>h+5){f.y=-5;f.x=Math.random()*w}
+      ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,6.3);ctx.fill()}
+    raf=requestAnimationFrame(draw)};
+  btn.onclick=()=>{on=!on;label();if(on&&!raf)draw();if(!on)ctx.clearRect(0,0,w,h)};
+  addEventListener("resize",size);size();label();if(on)draw();
+})();
+</script>
+</body>
+</html>
