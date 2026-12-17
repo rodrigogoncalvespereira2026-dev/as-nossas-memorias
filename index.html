@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>As nossas memórias</title>
-<meta name="description" content="Álbum digital de Natal para um grupo de amigos: contagem decrescente, neve, números do grupo, álbum de fotografias e vídeos por ano, mapa das nossas aventuras, prémios, frases, mensagens para cada amigo, quiz e planos para 2027.">
+<meta name="description" content="Álbum digital de Natal para um grupo de amigos: contagem decrescente, neve, números do grupo, álbum de fotografias e vídeos, planos para 2027 e mensagem final.">
 <meta name="theme-color" content="#eef2f8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f1730" media="(prefers-color-scheme: dark)">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Caveat:wght@600&family=Inter:wght@400;600&display=swap">
@@ -35,7 +35,7 @@ h2[id]{scroll-margin-top:16px}
 .titulobtn:hover{color:var(--accent)}
 .lead{max-width:52ch;color:var(--muted);margin:0;overflow-wrap:anywhere}
 .count{display:inline-block;margin-top:20px;font:600 1.7rem/1.2 var(--hand);color:var(--accent);border:2px dashed var(--accent);border-radius:8px;padding:6px 16px}
-nav{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:28px}
+nav{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:12px;position:sticky;top:0;z-index:2;background:var(--bg);padding-block:8px;backdrop-filter:blur(6px)}
 nav a{color:var(--fg);font-weight:600;text-decoration:none;border-bottom:2px solid var(--accent);padding-block:2px}
 nav a:hover{color:var(--accent)}
 .controles{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px}
@@ -131,6 +131,9 @@ blockquote cite{display:block;font:600 .9rem var(--body);font-style:normal;color
 .plans input:checked+span{text-decoration:line-through;color:var(--muted)}
 
 /* Mensagem final */
+.rodape{margin-top:48px;padding:24px 0 8px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem;text-align:center}
+.rodape a{color:var(--accent);font-weight:600;text-decoration:none}
+.rodape a:hover{text-decoration:underline}
 .final{margin-top:16px;border:2px dashed var(--line);border-radius:14px;padding:26px 20px;text-align:center;background:var(--card);color:var(--ink)}
 .final h2{margin:0 0 10px;font-size:1.6rem;color:var(--ink)}
 .finalTexto{margin:0;font:600 1.55rem/1.35 var(--hand);overflow-wrap:anywhere}
@@ -253,7 +256,7 @@ dialog#lb::backdrop{background:#050a18e6}
 <p class="lead" id="intro"></p>
 <div class="count" id="count"></div>
 <nav aria-label="Secções">
-<a href="#numeros">Números</a><a href="#album">Álbum</a><a href="#aventuras">Aventuras</a><a href="#premios">Prémios</a><a href="#frases">Frases</a><a href="#cartas">Mensagens</a><a href="#quiz">Quiz</a><a href="#planos">2027</a>
+<a href="#numeros">Números</a><a href="#album">Álbum</a><a href="#planos">2027</a><a href="#fim">Final</a>
 </nav>
 <div class="controles">
 <button class="snowbtn" id="snowbtn" type="button" aria-pressed="true">Neve: ligada</button>
@@ -267,25 +270,6 @@ dialog#lb::backdrop{background:#050a18e6}
 <h2 id="album">O nosso álbum</h2>
 <div id="albumbox"></div>
 
-<!-- TODO: sítios reais em SITE.aventuras -->
-<h2 id="aventuras">Mapa das nossas aventuras</h2>
-<div id="aventurasbox"></div>
-
-<!-- TODO: prémios reais em SITE.premios -->
-<h2 id="premios">Os prémios do grupo</h2>
-<div class="awards" id="awards"></div>
-
-<!-- TODO: frases reais em SITE.frases -->
-<h2 id="frases">Frases que ficaram para a história</h2>
-<div class="quotes" id="quotes"></div>
-
-<!-- TODO: uma carta por amigo em SITE.cartas (máx. 4 frases cada) -->
-<h2 id="cartas">Uma mensagem para cada um</h2>
-<div id="cartasbox" class="cartas"></div>
-
-<!-- TODO: 8 a 10 perguntas reais em SITE.quiz -->
-<h2 id="quiz">Quem se lembra?</h2>
-<div id="quizbox"></div>
 
 <!-- TODO: planos reais para 2027 em SITE.planos -->
 <h2 id="planos">O que vamos fazer em 2027</h2>
@@ -300,6 +284,10 @@ dialog#lb::backdrop{background:#050a18e6}
   </div>
 </section>
 </main>
+
+<footer class="rodape">
+  <p>Feito com carinho para o grupo. <a href="https://github.com/rodrigogoncalvespereira2026-dev/as-nossas-memorias" target="_blank" rel="noopener">Código no GitHub</a></p>
+</footer>
 
 <!-- Música: só aparece se SITE.musica tiver um ficheiro -->
 <button id="musicbtn" type="button" aria-pressed="false" hidden>♪ Música</button>
@@ -608,70 +596,6 @@ for(const g of SITE.album||[]){
   $("albumbox").append(grid);
 }
 if(!midias.length)$("albumbox").append(el("p","vazio","Ainda sem fotos. Coloca os ficheiros em ./fotos e preenche a lista album no SITE."));
-
-// Mapa das nossas aventuras
-const avBox=$("aventurasbox");
-if(!(SITE.aventuras||[]).length)avBox.append(el("p","vazio","O mapa ainda está por preencher."));
-else{
-  const ol=el("ol","mapa");
-  for(const g of SITE.aventuras){
-    const li=el("li","mapaAno");
-    li.append(el("h3","",g.ano));
-    const ul=el("ul","lugares");
-    for(const s of g.sitios||[])ul.append(el("li","",s));
-    li.append(ul);ol.append(li);
-  }
-  avBox.append(ol);
-}
-
-// Prémios
-const awBox=$("awards");
-if(!(SITE.premios||[]).length)awBox.append(el("p","vazio","Os prémios ainda estão por anunciar."));
-else for(const a of SITE.premios){const d=el("div","award");d.append(el("small","","Prémio"),el("h3","",a.p),el("b","",a.nome),el("p","",a.motivo));awBox.append(d)}
-
-// Frases
-const qBox=$("quotes");
-if(!(SITE.frases||[]).length)qBox.append(el("p","vazio","As frases ainda estão por recolher."));
-else for(const q of SITE.frases){const b=el("blockquote","","“"+q.f+"”");b.append(el("cite","",q.q));qBox.append(b)}
-
-// Mensagens: cada amigo abre a sua carta com efeito de envelope
-const cartasBox=$("cartasbox");
-if(!(SITE.cartas||[]).length)cartasBox.append(el("p","vazio","As mensagens ainda estão por escrever."));
-else SITE.cartas.forEach((c,i)=>{
-  const d=el("div","carta");
-  const b=el("button","env");b.type="button";b.setAttribute("aria-expanded","false");b.setAttribute("aria-controls","papel"+i);
-  const aba=el("span","aba");aba.setAttribute("aria-hidden","true");
-  const selo=el("span","selo");selo.setAttribute("aria-hidden","true");selo.textContent="★";
-  b.append(aba,selo,el("span","para","Para: "+c.nome));
-  const p=el("div","papel");p.id="papel"+i;
-  const pi=el("div","papelInt");pi.append(el("p","nota",c.texto));
-  p.append(pi);
-  b.addEventListener("click",()=>{const aberta=d.classList.toggle("aberta");b.setAttribute("aria-expanded",aberta?"true":"false")});
-  d.append(b,p);cartasBox.append(d);
-});
-
-// Quiz
-const qz=SITE.quiz||[];
-if(!qz.length)$("quizbox").append(el("p","vazio","O quiz ainda está por escrever."));
-else{
-  const placar=el("p","placar","Acertos: 0 de "+qz.length);placar.setAttribute("aria-live","polite");
-  $("quizbox").append(placar);
-  let acertos=0;const certas=new Set();
-  qz.forEach((q,qi)=>{
-    const box=el("div","q"),opts=el("div","opts"),res=el("p","res");res.setAttribute("aria-live","polite");
-    (q.op||[]).forEach((o,i)=>{
-      const b=el("button","",o);b.type="button";b.setAttribute("aria-pressed","false");
-      b.onclick=()=>{
-        [...opts.children].forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));
-        const certa=i===q.certa;
-        if(certa&&!certas.has(qi)){certas.add(qi);acertos++;placar.textContent="Acertos: "+acertos+" de "+qz.length}
-        res.textContent=certa?"Acertaste!":"Quase. Tenta outra vez.";
-      };
-      opts.append(b);
-    });
-    box.append(el("p","",q.p),opts,res);$("quizbox").append(box);
-  });
-}
 
 // Planos para 2027 (lista que cada um pode ir riscando)
 const pl=SITE.planos||[];
