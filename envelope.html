@@ -82,6 +82,8 @@ function virar(){
   if(!aberto||virado)return;virado=true;
   card.classList.add('virado');
   card.setAttribute('aria-pressed','true');
+  const ind=document.querySelector('.indicador');
+  if(ind){ind.hidden=true;ind.style.display='none'}
 }
 env.addEventListener('click',abrir);
 env.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();abrir()}});
