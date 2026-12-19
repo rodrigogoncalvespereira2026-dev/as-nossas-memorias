@@ -25,7 +25,8 @@ function env(y){ // outer radius of foliage at height y
 }
 
 // particle storage
-const MAX=20000;
+const MAX=32000;
+const LIGHTS_N=210;
 const P={x:new Float32Array(MAX),y:new Float32Array(MAX),z:new Float32Array(MAX),
   nx:new Float32Array(MAX),ny:new Float32Array(MAX),nz:new Float32Array(MAX),
   r:new Float32Array(MAX),g:new Float32Array(MAX),b:new Float32Array(MAX),
@@ -49,7 +50,7 @@ const baubles=[], gifts=[];
 function build(){
   const R=mulberry32(7); N=0; baubles.length=0; gifts.length=0;
   // needles
-  for(let i=0;i<7600;i++){
+  for(let i=0;i<8600;i++){
     const hn=1-Math.sqrt(R()); const y=Y0+hn*(TOP-Y0);
     const e=env(y); const rr=e*(0.50+0.50*Math.pow(R(),0.35));
     const a=R()*TAU; const x=Math.cos(a)*rr, z=Math.sin(a)*rr;
@@ -91,7 +92,7 @@ function build(){
     }
   }
   // fairy lights on branch tips
-  for(let i=0;i<170;i++){
+  for(let i=0;i<LIGHTS_N;i++){
     const hn=0.03+0.9*(1-Math.sqrt(R())); const y=Y0+hn*(TOP-Y0); const a=R()*TAU;
     const rr=env(y)*1.03+0.01;
     add(K.LIGHT,Math.cos(a)*rr,y,Math.sin(a)*rr,Math.cos(a),0.3,Math.sin(a),LIGHT_COLS[(R()*LIGHT_COLS.length)|0],
@@ -134,12 +135,15 @@ function build(){
 build();
 
 // ---------- background snow ----------
-let flakes=[];
+let flakes=[], sky=[];
 function makeSnow(cols,rows){
   const R=mulberry32(99); flakes=[];
   const n=Math.round(cols*rows/28);
   for(let i=0;i<n;i++) flakes.push({x:R()*cols,y:R()*rows,v:0.6+R()*2.2,dr:(R()-0.5)*0.6,ph:R()*TAU,
     fg:R()<0.07,c:".'.:+*.+"[(R()*8)|0]});
+  sky=[];
+  const ns=Math.round(cols*rows/60);
+  for(let i=0;i<ns;i++) sky.push({x:R()*cols,y:R()*rows*0.52,v:0.5+R()*1.5,ph:R()*TAU,c:".+*'."[(R()*5)|0]});
 }
 
 // ---------- canvas / grid ----------
@@ -190,6 +194,7 @@ function put(idx,depth,ch,r,g,b){
 // light direction (camera space)
 const LX=-0.45,LY=0.55,LZ=0.70; const LL=Math.hypot(LX,LY,LZ); const lx=LX/LL,ly=LY/LL,lz=LZ/LL;
 const PITCH=0.16, CP=Math.cos(PITCH), SP=Math.sin(PITCH), DCAM=4.2;
+const REDUCED = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
 // ---------- state ----------
 let t=0, paused=false, last=performance.now(), acc=0, frames=0, lettersDrawn=0;
@@ -199,7 +204,7 @@ function render(){
   glowList=[];
   const S=Math.min(H*0.62, W*0.96/1.30);
   const cx=W/2, gy=Math.min(H*0.80, H*0.52+S*0.50);
-  const rot=t*0.42;
+  const rot=t*(REDUCED?0.10:0.42);
   const cr=Math.cos(rot), sr=Math.sin(rot);
 
   const growF=ease((t-T_GROW[0])/(T_GROW[1]-T_GROW[0]))*1.06;
@@ -270,10 +275,10 @@ function render(){
     } else if(k===K.LIGHT){
       const tw=0.5+0.5*Math.sin(t*(2.2+P.c[i])+P.c[i]*7);
       const age=t-P.a[i]; const pop=clamp(age/0.25,0,1);
-      bright=(0.35+0.65*tw*tw)*pop*(0.6+0.4*Math.max(0,facing+0.4));
+      bright=(0.5+0.5*tw*tw)*pop*(0.6+0.4*Math.max(0,facing+0.4));
       ch=bright>0.75?64:bright>0.5?42:111;
       r=Math.min(1,r*bright*1.3+0.1*bright); g=Math.min(1,g*bright*1.3+0.1*bright); b=Math.min(1,b*bright*1.3+0.1*bright);
-      if(bright>0.55 && facing>-0.3) glowList.push(sx,sy,P.r[i],P.g[i],P.b[i],bright*0.55);
+      if(bright>0.5 && facing>-0.3) glowList.push(sx,sy,P.r[i],P.g[i],P.b[i],bright*0.85);
     } else if(k===K.GIFT){
       bright=0.25+0.75*dif; ch=RAMP_GIFT.charCodeAt(clamp(Math.round(bright*7+(P.c[i]-0.5)*0.8),0,7));
       r*=0.5+bright*0.8; g*=0.5+bright*0.8; b*=0.5+bright*0.8;
@@ -283,6 +288,14 @@ function render(){
     }
     if(white>0){ const wv=0.85*white; r=r+(0.95-r)*wv; g=g+(0.97-g)*wv; b=b+(1-b)*wv; if(white>0.5) ch=RAMP_SNOW.charCodeAt(3+((P.c[i]*3)|0)); }
     put(row*COLS+col,sz,ch,r,g,b);
+  }
+
+  // ---- warm light pool at the base of the tree
+  if(t>T_LIGHTS[0]){
+    proj(0,0.0,0);
+    const lp=clamp((t-T_LIGHTS[0])/1.2,0,1);
+    glowList.push(sx, sy+CH*0.7, 1, 0.70, 0.34, 0.40*lp);
+    glowList.push(sx, sy-CH*1.4, 1, 0.80, 0.46, 0.26*lp);
   }
 
   // ---- growth cap (cross-section disc at the growth front, snowy)
@@ -306,7 +319,7 @@ function render(){
     const scx=sx, scy=sy;
     const sc=easeOutBack(starAge/0.6);
     const Rs=0.085*S*sc, Ri=Rs*0.45;
-    const flash=Math.max(0,1-starAge/1.4);
+    const flash=Math.max(0,1-starAge/1.4)*(REDUCED?0.35:1);
     const spin=Math.sin(t*0.8)*0.12;
     const pts=[];
     for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5+spin; const rr=i%2?Ri:Rs; pts.push(scx+Math.cos(a)*rr*1.0, scy+Math.sin(a)*rr);}
@@ -357,6 +370,16 @@ function render(){
       const ch=rv<0.08?46:rv<0.5?45:rv<0.6?95:126;
       zbuf[idx]=-1e8; cbuf[idx]=ch; colR[idx]=v*0.75; colG[idx]=v*0.85; colB[idx]=v*1.15;
     }
+  }
+
+  // ---- sky stars
+  for(let i=0;i<sky.length;i++){
+    const st=sky[i];
+    const col=st.x|0, row=st.y|0; const idx=row*COLS+col;
+    if(idx<0||idx>=n||cbuf[idx]) continue;
+    const tw=0.22+0.42*Math.pow(0.5+0.5*Math.sin(t*st.v+st.ph*3),2);
+    const ch=Math.sin(t*st.v*0.7+st.ph)>0.85?'*':st.c;
+    zbuf[idx]=-9e7; cbuf[idx]=ch.charCodeAt(0); colR[idx]=0.72*tw; colG[idx]=0.80*tw; colB[idx]=1.0*tw;
   }
 
   // ---- falling snow
@@ -418,10 +441,12 @@ function render(){
   // HUD
   const hud=Math.max(10,Math.min(13,W/40));
   ctx.font=hud+'px '+MONO; ctx.textAlign='right'; ctx.textBaseline='top';
-  ctx.fillStyle='#e8b04a'; ctx.fillText((paused?'❚❚':'●')+' t '+t.toFixed(2)+'s',W-12,12);
+  ctx.fillStyle='#e8b04a'; ctx.fillText((paused?'❚❚ pausa':'●')+' '+t.toFixed(1)+' s',W-12,12);
   ctx.textAlign='left'; ctx.fillStyle='#5d6b82';
   const deg=Math.round((rot*180/Math.PI)%360);
-  ctx.fillText('rotation '+deg+'°   lights '+(t>T_LIGHTS[0]?170:0)+'   letters '+count.toLocaleString('en-US'),12,12);
+  const lit=Math.round(clamp((t-T_LIGHTS[0])/(T_LIGHTS[1]-T_LIGHTS[0]),0,1)*LIGHTS_N);
+  ctx.fillText(COLS<58 ? ('rotação '+deg+'°  luzes '+lit)
+    : ('rotação '+deg+'°   luzes '+lit+'   caracteres '+count.toLocaleString('pt-PT')),12,12);
 }
 
 // tinted glow sprites cache
@@ -454,7 +479,7 @@ const bP=document.getElementById('bPause');
 function togglePause(){paused=!paused; bP.textContent=paused?'[ seguir ]':'[ pausa ]';}
 function restart(){t=0; if(paused) togglePause();}
 function shot(){
-  render(); const a=document.createElement('a'); a.download='christmas_tree.png';
+  render(); const a=document.createElement('a'); a.download='arvore-de-natal.png';
   try{a.href=cv.toDataURL('image/png');a.click();}catch(e){}
 }
 bP.onclick=togglePause;

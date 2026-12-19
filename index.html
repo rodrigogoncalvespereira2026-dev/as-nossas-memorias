@@ -48,11 +48,12 @@ nav a:hover{color:var(--accent)}
 #arvore{position:fixed;inset:0;z-index:60;background:#05070d;transition:opacity .6s ease}
 #arvore[hidden]{display:none!important}
 #arvore canvas{display:block;width:100vw;height:100vh;height:100dvh}
-#arvore #ui{position:fixed;left:0;right:0;bottom:max(10px,env(safe-area-inset-bottom));display:flex;justify-content:center;flex-wrap:wrap;gap:8px;padding:0 8px;opacity:.6;transition:opacity .3s;z-index:2}
+#arvore #ui{position:fixed;left:0;right:0;bottom:max(10px,env(safe-area-inset-bottom));display:flex;justify-content:center;flex-wrap:wrap;gap:8px;padding:0 8px;opacity:.8;transition:opacity .3s;z-index:2}
 #arvore #ui:hover{opacity:1}
-#arvore #ui button{font:12px/1 Menlo,Consolas,"DejaVu Sans Mono","Courier New",monospace;color:#9fb0c8;background:rgba(10,14,24,.7);border:1px solid #2a3348;border-radius:6px;padding:7px 10px;cursor:pointer}
+#arvore #ui button{font:12px/1 Menlo,Consolas,"DejaVu Sans Mono","Courier New",monospace;color:#9fb0c8;background:rgba(10,14,24,.7);border:1px solid #2a3348;border-radius:6px;padding:9px 12px;min-height:40px;cursor:pointer}
 #arvore #ui button:active{background:#1a2234}
 #arvore #ui button.on{color:#e8b04a;border-color:#6b5426}
+#arvore #ui button:focus-visible{outline:2px solid #e8b04a;outline-offset:2px}
 #arvore #tapHint,#arvore #treeContinue{position:fixed;left:0;right:0;top:44px;text-align:center;font:12px Menlo,Consolas,"DejaVu Sans Mono","Courier New",monospace;color:#e8b04a;opacity:.85;pointer-events:none;z-index:2;animation:blink 1.6s ease-in-out infinite}
 #arvore #treeContinue{font-size:14px;color:#fff;background:rgba(10,14,24,.7);padding:8px 12px;border-radius:8px;pointer-events:none}
 @keyframes blink{50%{opacity:.35}}
