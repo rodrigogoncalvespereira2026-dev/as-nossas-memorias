@@ -10,55 +10,150 @@
 :root{--bg:#0f1730;--fg:#eef1fb;--muted:#a5afce;--card:#f6f4ee;--line:#2c3859;--accent:#ff6b7d;--gold:#ffd05a;--display:"Bricolage Grotesque",system-ui,sans-serif;--hand:"Caveat",cursive;--body:Inter,system-ui,sans-serif}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
-body{background:radial-gradient(ellipse at 50% 30%,#1d2b5c,#050812);color:var(--fg);font:16px/1.6 var(--body);display:grid;place-items:center;overflow:hidden;padding:24px}
-.wrap{width:min(92vw,420px);text-align:center}
-h1{font:800 clamp(1.6rem,7vw,2.4rem)/1.1 var(--display);margin:0 0 6px}
-p.sub{color:var(--muted);margin:0 0 28px;font-size:.95rem}
-.cena{position:relative;width:100%;height:300px;margin:0 auto 16px}
-.env{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:min(86vw,340px);height:190px;cursor:pointer;perspective:900px}
-.env .corpo{position:absolute;left:0;right:0;bottom:0;height:150px;border-radius:10px;background:linear-gradient(160deg,#f6e8c8,#e6cf9f);box-shadow:0 16px 30px #0006}
-.env .aba{position:absolute;left:0;right:0;top:20px;height:110px;background:#dcc088;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:50% 0;transition:transform .7s cubic-bezier(.2,.8,.25,1);z-index:2}
-.env .selo{position:absolute;left:50%;top:66px;width:46px;height:46px;margin-left:-23px;border-radius:50%;background:#b3243b;color:#ffd05a;display:grid;place-items:center;font:800 1.2rem var(--display);z-index:3;box-shadow:0 4px 10px #0004;transition:transform .5s ease,opacity .4s ease}
-.env.aberto .aba{transform:rotateX(180deg)}
-.env.aberto .selo{transform:scale(0);opacity:0}
-.cardWrap{position:absolute;left:50%;bottom:60px;transform:translateX(-50%) translateY(40px) scale(.92);opacity:0;transition:transform .7s cubic-bezier(.2,.9,.3,1.05) .35s,opacity .5s ease .35s;z-index:4;perspective:1000px}
-.env.aberto ~ .cardWrap{transform:translateX(-50%) translateY(-90px) scale(1);opacity:1}
-.card{position:relative;width:min(58vw,230px);height:min(58vw,230px);cursor:pointer;transform-style:preserve-3d;transform:rotateY(180deg);transition:transform .6s cubic-bezier(.2,.8,.25,1);border-radius:14px;box-shadow:0 14px 34px #0007}
+body{position:relative;background:
+    radial-gradient(120% 55% at 50% 98%, rgba(130,58,32,.5) 0%, rgba(70,30,22,.22) 40%, transparent 68%),
+    radial-gradient(70% 45% at 50% 52%, rgba(255,196,96,.16) 0%, transparent 68%),
+    radial-gradient(130% 100% at 50% 0%, #1b2a59 0%, #0c142c 48%, #05070d 100%);
+  color:var(--fg);font:16px/1.6 var(--body);display:grid;place-items:center;overflow:hidden;padding:24px}
+body::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.85;
+  background-image:
+    radial-gradient(1.6px 1.6px at 12% 14%, #ffffffd9, transparent 60%),
+    radial-gradient(1.2px 1.2px at 28% 7%, #ffffffa6, transparent 60%),
+    radial-gradient(1.8px 1.8px at 67% 11%, #ffe9b8d9, transparent 60%),
+    radial-gradient(1.2px 1.2px at 84% 22%, #ffffffa6, transparent 60%),
+    radial-gradient(1.5px 1.5px at 7% 36%, #ffe9b8b3, transparent 60%),
+    radial-gradient(1.2px 1.2px at 93% 42%, #ffffffa6, transparent 60%),
+    radial-gradient(1.4px 1.4px at 16% 58%, #ffffff8c, transparent 60%),
+    radial-gradient(1.2px 1.2px at 80% 64%, #ffe9b8b3, transparent 60%),
+    radial-gradient(1.3px 1.3px at 44% 5%, #ffffff99, transparent 60%);
+  animation:cintilar 3.6s ease-in-out infinite}
+@keyframes cintilar{0%,100%{opacity:.5}50%{opacity:1}}
+.cenaFundo{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.cenaFundo svg{display:block;width:100%;height:100%}
+.cenaFundo .bokeh{transform-box:fill-box;transform-origin:50% 50%;animation:bokeh 5s ease-in-out infinite}
+.cenaFundo .b2{animation-delay:1.2s}.cenaFundo .b3{animation-delay:2.4s}.cenaFundo .b4{animation-delay:3.1s}
+@keyframes bokeh{0%,100%{transform:translateY(6px) scale(.85);opacity:.18}50%{transform:translateY(-8px) scale(1.1);opacity:.55}}
+.wrap{position:relative;z-index:1;width:min(92vw,420px);text-align:center}
+.olho{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 0 4px}
+.olho::before,.olho::after{content:"";width:46px;height:1px;background:linear-gradient(90deg,transparent,#e8b04a)}
+.olho::after{background:linear-gradient(90deg,#e8b04a,transparent)}
+.olho svg{width:14px;height:14px;fill:#ffd98a;filter:drop-shadow(0 0 6px rgba(255,200,110,.7))}
+h1{font:800 clamp(1.7rem,7.2vw,2.5rem)/1.1 var(--display);margin:0 0 6px;letter-spacing:-.01em;
+  background:linear-gradient(180deg,#fffdf7 20%,#ffe7b0 62%,#eeb354 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 6px 22px rgba(255,170,70,.26))}
+p.sub{color:#b9c4d8;margin:0 0 10px;font-size:.92rem;letter-spacing:.015em}
+.cena{position:relative;width:100%;height:370px;margin:0 auto 6px}
+.cena .luz{position:absolute;left:50%;bottom:60px;width:130%;height:230px;transform:translateX(-50%);pointer-events:none;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(255,200,110,.30),rgba(255,170,70,.12) 50%,transparent 75%)}
+.env{position:absolute;left:50%;bottom:4px;transform:translateX(-50%);width:min(88vw,340px);aspect-ratio:340/200;cursor:pointer;z-index:2;animation:respirar 4.2s ease-in-out infinite;filter:drop-shadow(0 18px 22px rgba(0,0,0,.45))}
+.env:focus-visible{outline:2px solid #ffd05a;outline-offset:6px;border-radius:14px}
+@keyframes respirar{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-4px)}}
+.envSvg{display:block;width:100%;height:100%;overflow:visible}
+.envSvg .aba{transform-box:fill-box;transform-origin:50% 0%;transition:transform .7s cubic-bezier(.2,.8,.25,1),opacity .6s ease}
+.envSvg .selo{transform-box:fill-box;transform-origin:50% 50%;transition:transform .5s ease,opacity .4s ease}
+.env.aberto{animation:none}
+.env.aberto .aba{transform:rotateX(178deg)}
+.env.aberto .selo{transform:scale(0) rotate(-40deg);opacity:0}
+.cardWrap{position:absolute;left:50%;bottom:122px;transform:translateX(-50%) translateY(70px) scale(.9);opacity:0;transition:transform .7s cubic-bezier(.2,.9,.3,1.05) .35s,opacity .5s ease .35s;z-index:4;perspective:1000px}
+.env.aberto ~ .cardWrap{transform:translateX(-50%) translateY(0) scale(1);opacity:1}
+.card{position:relative;width:min(60vw,236px);aspect-ratio:1/1;cursor:pointer;transform-style:preserve-3d;transform:rotateY(180deg);transition:transform .7s cubic-bezier(.2,.8,.25,1);border-radius:18px;
+  box-shadow:0 22px 40px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.08)}
+.card:focus-visible{outline:2px solid #ffd05a;outline-offset:4px}
 .card.virado{transform:rotateY(0deg)}
-.face{position:absolute;inset:0;border-radius:14px;backface-visibility:hidden;display:grid;place-items:center;padding:14px;overflow:hidden}
-.frente{background:#fff;color:#1d2440;transform:rotateY(0deg)}
-.verso{background:linear-gradient(160deg,#f6e8c8,#e6cf9f);color:#1d2440;transform:rotateY(180deg);text-align:center;padding:22px}
-.verso h2{font:800 1.4rem/1.1 var(--display);margin:0 0 8px;color:#b3243b}
-.verso p{font:600 1.25rem/1.3 var(--hand);margin:0;color:#1d2440}
-.qr{display:grid;place-items:center}
-.qr img{display:block;width:100%;height:auto;border-radius:6px}
-.txt{margin-top:16px;font:600 1.1rem/1.3 var(--hand);color:#ffe2a6}
+.face{position:absolute;inset:0;border-radius:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:grid;place-items:center;overflow:hidden}
+.frente{background:#fff;transform:rotateY(0deg);padding:12px;box-shadow:inset 0 0 0 3px #e8c98a}
+.frente::after{content:"";position:absolute;inset:5px;border-radius:13px;border:1px solid rgba(232,201,138,.55);pointer-events:none}
+.qr{position:relative;display:grid;place-items:center;width:100%;background:#fff;padding:8px}
+.qr img{display:block;width:100%;height:auto;image-rendering:pixelated}
+.verso{background:linear-gradient(160deg,#fbf1d8,#ecd5a6);color:#1d2440;transform:rotateY(180deg);text-align:center;padding:22px;box-shadow:inset 0 0 0 3px #e8c98a}
+.verso::before{content:"";position:absolute;inset:8px;border-radius:12px;border:1px dashed rgba(179,36,59,.35);pointer-events:none}
+.verso .estrela{width:18px;height:18px;fill:#b3243b;margin:0 auto 6px;display:block}
+.verso h2{font:800 1.5rem/1.1 var(--display);margin:0 0 8px;color:#b3243b}
+.verso p{font:600 1.3rem/1.3 var(--hand);margin:0;color:#1d2440}
+.indicador{position:absolute;left:50%;bottom:-10px;transform:translateX(-50%);color:#e6ecfa;font-size:.82rem;letter-spacing:.02em;white-space:nowrap;padding:4px 12px;border-radius:99px;background:rgba(10,16,30,.72);border:1px solid rgba(255,208,90,.35);opacity:0;transition:opacity .4s ease .9s}
+.env.aberto ~ .indicador{opacity:1}
+.txt{margin:2px 0 0;font:600 1.25rem/1.3 var(--hand);color:#ffe2a6}
 .link{display:inline-block;margin-top:12px;color:var(--accent);font-weight:600;text-decoration:none;border-bottom:2px solid var(--accent);padding-bottom:2px}
 .dica{color:var(--muted);font-size:.85rem;margin-top:18px}
-.confetti{position:fixed;inset:0;pointer-events:none}
-.indicador{position:absolute;bottom:-26px;left:50%;transform:translateX(-50%);color:var(--muted);font-size:.8rem;white-space:nowrap;opacity:0;transition:opacity .4s ease .9s}
-.env.aberto ~ .indicador{opacity:1}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:5}
+@media (prefers-reduced-motion:reduce){
+  body::before,.cenaFundo .bokeh,.env{animation:none}
+  .envSvg .aba,.envSvg .selo,.cardWrap,.card,.indicador{transition:none}
+}
 </style>
 </head>
 <body>
 <canvas class="confetti" id="confetti" aria-hidden="true"></canvas>
+<div class="cenaFundo" aria-hidden="true">
+  <svg viewBox="0 0 400 800" preserveAspectRatio="xMidYMax slice" focusable="false">
+    <defs>
+      <radialGradient id="cLuar" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#8fb0ff" stop-opacity=".16"/><stop offset="1" stop-color="#8fb0ff" stop-opacity="0"/></radialGradient>
+      <linearGradient id="cNeve" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dbe6fb" stop-opacity=".8"/><stop offset=".5" stop-color="#aec1ea" stop-opacity=".55"/><stop offset="1" stop-color="#8ea4d2" stop-opacity=".4"/></linearGradient>
+      <radialGradient id="cChao" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffb45e" stop-opacity=".34"/><stop offset="1" stop-color="#ffb45e" stop-opacity="0"/></radialGradient>
+    </defs>
+    <ellipse cx="200" cy="700" rx="280" ry="130" fill="url(#cLuar)"/>
+    <path d="M-20 720 L20 610 L60 720 Z M40 720 L70 650 L100 720 Z M90 720 L125 620 L160 720 Z M150 720 L180 665 L210 720 Z M205 720 L240 630 L275 720 Z M265 720 L290 660 L315 720 Z M305 720 L340 618 L375 720 Z M360 720 L390 645 L420 720 Z" fill="#0b1530" opacity=".85"/>
+    <path d="M0 740 L30 660 L60 740 Z M60 740 L92 670 L124 740 Z M118 740 L150 672 L182 740 Z M182 740 L214 676 L246 740 Z M246 740 L280 664 L314 740 Z M314 740 L346 668 L378 740 Z M370 740 L400 670 L430 740 Z" fill="#060b18" opacity=".92"/>
+    <path d="M0 702 Q80 678 170 694 T400 690 L400 720 L0 720 Z" fill="#dfe9ff" opacity=".1"/>
+    <path d="M0 712 Q70 686 140 700 T280 696 T400 706 L400 800 L0 800 Z" fill="url(#cNeve)"/>
+    <ellipse cx="200" cy="736" rx="180" ry="48" fill="url(#cChao)"/>
+    <g fill="#ffd98a">
+      <circle class="bokeh" cx="58" cy="560" r="4" opacity=".5"/>
+      <circle class="bokeh b2" cx="334" cy="520" r="5" opacity=".45"/>
+      <circle class="bokeh b3" cx="94" cy="470" r="3" opacity=".5"/>
+      <circle class="bokeh b4" cx="334" cy="466" r="3.5" opacity=".45"/>
+    </g>
+  </svg>
+</div>
 <div class="wrap">
+  <p class="olho" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 1.5 L14.6 9.4 L22.5 12 L14.6 14.6 L12 22.5 L9.4 14.6 L1.5 12 L9.4 9.4 Z"/></svg></p>
   <h1>Temos um presente para ti</h1>
   <p class="sub">Toca no envelope para abrir.</p>
   <div class="cena">
-    <div class="env" id="env" role="button" tabindex="0" aria-label="Abrir o envelope">
-      <div class="corpo"></div>
-      <div class="aba"></div>
-      <div class="selo">★</div>
+    <div class="luz" aria-hidden="true"></div>
+    <div class="env" id="env" role="button" tabindex="0" aria-label="Abrir o envelope" aria-expanded="false">
+      <svg class="envSvg" viewBox="0 0 340 200" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="gCorpo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7ecd2"/><stop offset=".55" stop-color="#eedbb2"/><stop offset="1" stop-color="#d8bd8a"/></linearGradient>
+          <linearGradient id="gBolso" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3e3c0"/><stop offset="1" stop-color="#dcc28f"/></linearGradient>
+          <linearGradient id="gAba" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbf2dc"/><stop offset=".6" stop-color="#f0deb8"/><stop offset="1" stop-color="#e0c794"/></linearGradient>
+          <linearGradient id="gAbaLuz" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".4" stop-color="#fff" stop-opacity="0"/></linearGradient>
+          <linearGradient id="gFita" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9c1b30"/><stop offset=".45" stop-color="#d23350"/><stop offset="1" stop-color="#8e1528"/></linearGradient>
+          <radialGradient id="gSelo" cx="40%" cy="35%" r="75%"><stop offset="0" stop-color="#f06078"/><stop offset=".55" stop-color="#c62a44"/><stop offset="1" stop-color="#7e1024"/></radialGradient>
+          <radialGradient id="gSombraE" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+        </defs>
+        <ellipse cx="170" cy="196" rx="150" ry="12" fill="url(#gSombraE)"/>
+        <rect x="6" y="40" width="328" height="150" rx="12" fill="url(#gCorpo)"/>
+        <path d="M6 54 L126 130 L6 190 Z" fill="#e7cf9f" opacity=".85"/>
+        <path d="M334 54 L214 130 L334 190 Z" fill="#d9bd88" opacity=".9"/>
+        <path d="M6 190 L170 96 L334 190 Z" fill="url(#gBolso)"/>
+        <path d="M6 190 L170 96 L334 190" fill="none" stroke="#b99b64" stroke-opacity=".5" stroke-width="1.2"/>
+        <rect x="6" y="40" width="328" height="150" rx="12" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.4"/>
+        <g class="aba">
+          <path d="M6 40 L334 40 L334 52 L170 122 L6 52 Z" fill="url(#gAba)"/>
+          <path d="M6 40 L334 40 L334 52 L170 122 L6 52 Z" fill="url(#gAbaLuz)"/>
+          <path d="M6 52 L170 122 L334 52" fill="none" stroke="#b99b64" stroke-opacity=".55" stroke-width="1.4"/>
+          <path d="M6 40 L334 40" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.4"/>
+        </g>
+        <g class="selo">
+          <circle cx="170" cy="92" r="23" fill="url(#gSelo)"/>
+          <circle cx="170" cy="92" r="18" fill="none" stroke="#ffd05a" stroke-opacity=".55" stroke-width="1.4"/>
+          <path d="M170 79 L173.4 87.6 L182.6 88.3 L175.6 94.2 L177.8 103.2 L170 98.4 L162.2 103.2 L164.4 94.2 L157.4 88.3 L166.6 87.6 Z" fill="#ffd05a"/>
+          <ellipse cx="163" cy="85" rx="5" ry="2.4" fill="#fff" opacity=".35" transform="rotate(-28 163 85)"/>
+        </g>
+      </svg>
     </div>
     <div class="cardWrap" id="cardWrap">
-      <div class="card" id="card" role="button" tabindex="0" aria-label="Virar o cartão">
+      <div class="card" id="card" role="button" tabindex="0" aria-label="Virar o cartão" aria-pressed="false">
         <div class="face frente">
           <div class="qr"><img src="qr-site.png" alt="Código QR do site"></div>
         </div>
         <div class="face verso">
-          <h2>Para ti</h2>
-          <p>Um presente de Natal.<br>Toca para revelar.</p>
+          <div>
+            <svg class="estrela" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1.5 L14.6 9.4 L22.5 12 L14.6 14.6 L12 22.5 L9.4 14.6 L1.5 12 L9.4 9.4 Z"/></svg>
+            <h2>Para ti</h2>
+            <p>Um presente de Natal.<br>Toca para revelar.</p>
+          </div>
         </div>
       </div>
     </div>
@@ -69,12 +164,13 @@ p.sub{color:var(--muted);margin:0 0 28px;font-size:.95rem}
 <script>
 const env=document.getElementById('env');
 const card=document.getElementById('card');
+const reduz=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 let aberto=false,virado=false;
 function abrir(){
   if(aberto)return;aberto=true;
   env.classList.add('aberto');
   env.setAttribute('aria-expanded','true');
-  dispararConfetti();
+  if(!reduz)dispararConfetti();
 }
 function virar(){
   if(!aberto||virado)return;virado=true;
