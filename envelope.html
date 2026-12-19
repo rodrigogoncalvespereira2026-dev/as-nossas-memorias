@@ -54,8 +54,8 @@ p.sub{color:#b9c4d8;margin:0 0 10px;font-size:.92rem;letter-spacing:.015em}
 .env.aberto{animation:none}
 .env.aberto .aba{transform:rotateX(178deg)}
 .env.aberto .selo{transform:scale(0) rotate(-40deg);opacity:0}
-.cardWrap{position:absolute;left:50%;bottom:122px;transform:translateX(-50%) translateY(70px) scale(.9);opacity:0;transition:transform .7s cubic-bezier(.2,.9,.3,1.05) .35s,opacity .5s ease .35s;z-index:4;perspective:1000px}
-.env.aberto ~ .cardWrap{transform:translateX(-50%) translateY(0) scale(1);opacity:1}
+.cardWrap{position:absolute;left:50%;bottom:122px;transform:translateX(-50%) translateY(70px) scale(.9);opacity:0;pointer-events:none;visibility:hidden;transition:transform .7s cubic-bezier(.2,.9,.3,1.05) .35s,opacity .5s ease .35s,visibility 0s linear .85s;z-index:4;perspective:1000px}
+.env.aberto ~ .cardWrap{transform:translateX(-50%) translateY(0) scale(1);opacity:1;pointer-events:auto;visibility:visible;transition:transform .7s cubic-bezier(.2,.9,.3,1.05) .35s,opacity .5s ease .35s,visibility 0s}
 .card{position:relative;width:min(60vw,236px);aspect-ratio:1/1;cursor:pointer;transform-style:preserve-3d;transform:rotateY(180deg);transition:transform .7s cubic-bezier(.2,.8,.25,1);border-radius:18px;
   box-shadow:0 22px 40px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.08)}
 .card:focus-visible{outline:2px solid #ffd05a;outline-offset:4px}
