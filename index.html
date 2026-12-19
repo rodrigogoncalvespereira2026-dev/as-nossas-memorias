@@ -59,49 +59,65 @@ nav a:hover{color:var(--accent)}
 @keyframes blink{50%{opacity:.35}}
 
 /* Ecrã inicial: abrir o presente */
-#presente{position:fixed;inset:0;z-index:50;display:grid;place-items:center;align-content:center;gap:10px;padding:24px;overflow:hidden;text-align:center;transition:opacity .55s ease,visibility .55s ease;
+#presente{position:fixed;inset:0;z-index:50;display:grid;place-items:center;align-content:center;gap:8px;padding:24px;overflow:hidden;text-align:center;transition:opacity .55s ease,visibility .55s ease;
   background:
-    radial-gradient(120% 70% at 50% 90%, rgba(126,54,30,.5) 0%, transparent 60%),
-    radial-gradient(70% 55% at 50% 58%, rgba(255,190,90,.17) 0%, transparent 65%),
-    radial-gradient(130% 110% at 50% 0%, #16224a 0%, #0b1226 52%, #05070d 100%)}
-#presente::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.8;
+    radial-gradient(120% 60% at 50% 96%, rgba(130,58,32,.55) 0%, rgba(70,30,22,.25) 38%, transparent 68%),
+    radial-gradient(70% 50% at 50% 56%, rgba(255,196,96,.20) 0%, transparent 68%),
+    radial-gradient(130% 100% at 50% 0%, #1b2a59 0%, #0c142c 48%, #05070d 100%)}
+#presente::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.85;
   background-image:
-    radial-gradient(1.6px 1.6px at 12% 18%, #ffffffcc, transparent 60%),
-    radial-gradient(1.2px 1.2px at 28% 9%, #ffffff99, transparent 60%),
-    radial-gradient(1.8px 1.8px at 67% 14%, #ffe9b8cc, transparent 60%),
-    radial-gradient(1.2px 1.2px at 84% 26%, #ffffff99, transparent 60%),
-    radial-gradient(1.5px 1.5px at 8% 42%, #ffe9b8aa, transparent 60%),
-    radial-gradient(1.2px 1.2px at 93% 48%, #ffffff99, transparent 60%),
-    radial-gradient(1.4px 1.4px at 18% 72%, #ffffff88, transparent 60%),
-    radial-gradient(1.2px 1.2px at 79% 78%, #ffe9b8aa, transparent 60%);
-  animation:cintilar 3.2s ease-in-out infinite}
-@keyframes cintilar{0%,100%{opacity:.45}50%{opacity:1}}
+    radial-gradient(1.6px 1.6px at 12% 16%, #ffffffd9, transparent 60%),
+    radial-gradient(1.2px 1.2px at 28% 8%, #ffffffa6, transparent 60%),
+    radial-gradient(1.8px 1.8px at 67% 12%, #ffe9b8d9, transparent 60%),
+    radial-gradient(1.2px 1.2px at 84% 24%, #ffffffa6, transparent 60%),
+    radial-gradient(1.5px 1.5px at 7% 38%, #ffe9b8b3, transparent 60%),
+    radial-gradient(1.2px 1.2px at 93% 44%, #ffffffa6, transparent 60%),
+    radial-gradient(1.4px 1.4px at 16% 62%, #ffffff8c, transparent 60%),
+    radial-gradient(1.2px 1.2px at 80% 68%, #ffe9b8b3, transparent 60%),
+    radial-gradient(1.3px 1.3px at 44% 6%, #ffffff99, transparent 60%);
+  animation:cintilar 3.6s ease-in-out infinite}
+@keyframes cintilar{0%,100%{opacity:.5}50%{opacity:1}}
 #presente.sai{opacity:0;visibility:hidden;pointer-events:none}
-.presTitulo{position:relative;font:800 clamp(1.7rem,7.4vw,2.6rem)/1.12 var(--display);margin:0;max-width:18ch;letter-spacing:.005em;
-  background:linear-gradient(180deg,#fff 25%,#ffd98a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
-  filter:drop-shadow(0 4px 18px rgba(255,180,80,.22))}
-.presSub{position:relative;color:var(--muted);margin:0;max-width:30ch;font-size:.95rem}
-.saltar{position:absolute;top:max(14px,env(safe-area-inset-top,0px));right:max(14px,env(safe-area-inset-right,0px));font:600 .9rem var(--body);color:var(--fg);background:rgba(10,14,24,.45);border:1.5px solid var(--line);border-radius:99px;padding:8px 18px;cursor:pointer;z-index:2}
+.presCena{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.presCena svg{display:block;width:100%;height:100%}
+.presCena .bokeh{transform-box:fill-box;transform-origin:50% 50%;animation:bokeh 5s ease-in-out infinite}
+.presCena .b2{animation-delay:1.2s}.presCena .b3{animation-delay:2.4s}.presCena .b4{animation-delay:3.1s}.presCena .b5{animation-delay:4s}
+@keyframes bokeh{0%,100%{transform:translateY(6px) scale(.85);opacity:.18}50%{transform:translateY(-8px) scale(1.1);opacity:.55}}
+.presOlho{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:10px;margin:0}
+.presOlho::before,.presOlho::after{content:"";width:46px;height:1px;background:linear-gradient(90deg,transparent,#e8b04a)}
+.presOlho::after{background:linear-gradient(90deg,#e8b04a,transparent)}
+.presOlho svg{width:14px;height:14px;fill:#ffd98a;filter:drop-shadow(0 0 6px rgba(255,200,110,.7))}
+.presTitulo{position:relative;z-index:1;font:800 clamp(1.8rem,7.6vw,2.7rem)/1.1 var(--display);margin:0;max-width:17ch;letter-spacing:-.01em;
+  background:linear-gradient(180deg,#fffdf7 20%,#ffe7b0 62%,#eeb354 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 6px 22px rgba(255,170,70,.26))}
+.presSub{position:relative;z-index:1;color:#b9c4d8;margin:2px 0 0;max-width:30ch;font-size:.92rem;letter-spacing:.015em}
+.saltar{position:absolute;top:max(14px,env(safe-area-inset-top,0px));right:max(14px,env(safe-area-inset-right,0px));font:600 .9rem var(--body);color:var(--fg);background:rgba(10,16,30,.5);border:1.5px solid var(--line);border-radius:99px;padding:8px 18px;cursor:pointer;z-index:2;transition:background .2s,border-color .2s,color .2s}
+.saltar:hover{border-color:#e8b04a;color:#ffe7b0;background:rgba(20,26,44,.7)}
 .saltar:focus-visible,.presenteBtn:focus-visible{outline:2px solid #ffd05a;outline-offset:4px}
-.presenteBtn{position:relative;width:min(280px,76vw);aspect-ratio:1/1;border:0;padding:0;background:transparent;cursor:pointer;margin-top:2px;animation:baloicar 2.8s ease-in-out infinite}
-@keyframes baloicar{0%,100%{transform:translateY(0) rotate(-1.2deg)}50%{transform:translateY(-8px) rotate(1.2deg)}}
-.presenteBtn .luz{position:absolute;left:50%;top:60%;width:150%;aspect-ratio:1;transform:translate(-50%,-50%) scale(.55);border-radius:50%;pointer-events:none;
-  background:radial-gradient(closest-side,rgba(255,205,120,.55),rgba(255,170,70,.22) 45%,transparent 72%);opacity:.55;transition:transform .7s cubic-bezier(.2,.8,.25,1),opacity .7s ease}
+.presenteBtn.focoInicial:focus-visible{outline:none}
+.presenteBtn{position:relative;z-index:1;width:min(300px,80vw);aspect-ratio:1/1;border:0;padding:0;background:transparent;cursor:pointer;margin-top:0;animation:baloicar 3s ease-in-out infinite}
+@keyframes baloicar{0%,100%{transform:translateY(0) rotate(-1.1deg)}50%{transform:translateY(-8px) rotate(1.1deg)}}
+.presenteBtn .luz{position:absolute;left:50%;top:60%;width:152%;aspect-ratio:1;transform:translate(-50%,-50%) scale(.55);border-radius:50%;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(255,205,120,.52),rgba(255,170,70,.2) 45%,transparent 72%);opacity:.55;transition:transform .7s cubic-bezier(.2,.8,.25,1),opacity .7s ease;animation:pulsarLuz 3.6s ease-in-out infinite}
+@keyframes pulsarLuz{0%,100%{filter:brightness(.92)}50%{filter:brightness(1.12)}}
 .presa{position:relative;display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 18px 22px rgba(0,0,0,.45))}
-.presa .sombra{transform-box:fill-box;transform-origin:50% 50%;animation:sombra 2.8s ease-in-out infinite}
+.presa .sombra{transform-box:fill-box;transform-origin:50% 50%;animation:sombra 3s ease-in-out infinite}
 @keyframes sombra{0%,100%{transform:scaleX(1);opacity:.95}50%{transform:scaleX(.9);opacity:.7}}
 .presa .caixa,.presa .tampa{transform-box:fill-box;transform-origin:50% 50%;transition:transform .8s cubic-bezier(.2,.8,.25,1),opacity .65s ease}
-.presa .faisca{transform-box:fill-box;transform-origin:50% 50%;animation:piscar 2.2s ease-in-out infinite}
-.presa .f2{animation-delay:.5s}
-.presa .f3{animation-delay:1.1s}
-.presa .f4{animation-delay:1.6s}
-@keyframes piscar{0%,100%{transform:scale(.35) rotate(0deg);opacity:.1}50%{transform:scale(1) rotate(25deg);opacity:1}}
+.presa .faisca{transform-box:fill-box;transform-origin:50% 50%;animation:piscar 2.6s ease-in-out infinite}
+.presa .f2{animation-delay:.5s}.presa .f3{animation-delay:1.1s}.presa .f4{animation-delay:1.6s}.presa .f5{animation-delay:.9s}.presa .f6{animation-delay:2s}
+@keyframes piscar{0%,100%{transform:scale(.3) rotate(0deg);opacity:.08}50%{transform:scale(1) rotate(25deg);opacity:1}}
 .presa .feixe{opacity:0;transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(.25);transition:opacity .45s ease,transform .7s cubic-bezier(.2,.8,.25,1)}
+.presa .clarão{opacity:0;transition:opacity .45s ease}
+.presa .anel{opacity:0;transform-box:fill-box;transform-origin:50% 50%}
 #presente.aberto .presenteBtn{animation:none}
-#presente.aberto .luz{opacity:1;transform:translate(-50%,-50%) scale(1.3)}
+#presente.aberto .luz{opacity:1;transform:translate(-50%,-50%) scale(1.3);animation:none}
 #presente.aberto .tampa{transform:translate(72px,-228px) rotate(28deg);opacity:0}
 #presente.aberto .caixa{transform:scale(1.04)}
 #presente.aberto .feixe{opacity:1;transform:scaleY(1)}
+#presente.aberto .clarão{opacity:.95}
+#presente.aberto .anel{animation:anel .8s ease-out forwards}
+@keyframes anel{0%{transform:scale(.25);opacity:.95}100%{transform:scale(1.45);opacity:0}}
 #presente.aberto .sombra{animation:none;opacity:.5;transform:scaleX(1.08)}
 
 /* Números */
@@ -268,8 +284,8 @@ dialog#lb::backdrop{background:#050a18e6}
 
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .lights i,.presenteBtn,.presa .faisca,.presa .sombra,#presente::before{animation:none}
-  #presente,.presa .tampa,.presa .laco,.presa .caixa,.presa .feixe,.presenteBtn .luz,.aba,.papel,.pol,.titulobtn{transition:none}
+  .lights i,.presenteBtn,.presa .faisca,.presa .sombra,.presa .anel,#presente::before,.presenteBtn .luz,.presCena .bokeh{animation:none}
+  #presente,.presa .tampa,.presa .laco,.presa .caixa,.presa .feixe,.presa .clarão,.presenteBtn .luz,.aba,.papel,.pol,.titulobtn{transition:none}
   .slide,#cineFim{animation:none}
   #snow{display:none}
 }
@@ -296,40 +312,75 @@ dialog#lb::backdrop{background:#050a18e6}
 <!-- Ecrã inicial: o presente. Tem sempre um botão visível para saltar. -->
 <div id="presente" role="dialog" aria-modal="true" aria-labelledby="presTitulo">
   <button type="button" class="saltar" id="saltar">Saltar</button>
+  <div class="presCena" aria-hidden="true">
+    <svg viewBox="0 0 400 800" preserveAspectRatio="xMidYMax slice" focusable="false">
+      <defs>
+        <radialGradient id="cLuar" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#8fb0ff" stop-opacity=".16"/><stop offset="1" stop-color="#8fb0ff" stop-opacity="0"/></radialGradient>
+        <linearGradient id="cNeve" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dbe6fb" stop-opacity=".8"/><stop offset=".5" stop-color="#aec1ea" stop-opacity=".55"/><stop offset="1" stop-color="#8ea4d2" stop-opacity=".4"/></linearGradient>
+        <radialGradient id="cChao" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffb45e" stop-opacity=".34"/><stop offset="1" stop-color="#ffb45e" stop-opacity="0"/></radialGradient>
+      </defs>
+      <ellipse cx="200" cy="700" rx="280" ry="130" fill="url(#cLuar)"/>
+      <path d="M-20 720 L20 610 L60 720 Z M40 720 L70 650 L100 720 Z M90 720 L125 620 L160 720 Z M150 720 L180 665 L210 720 Z M205 720 L240 630 L275 720 Z M265 720 L290 660 L315 720 Z M305 720 L340 618 L375 720 Z M360 720 L390 645 L420 720 Z" fill="#0b1530" opacity=".85"/>
+      <path d="M0 740 L30 660 L60 740 Z M60 740 L92 670 L124 740 Z M118 740 L150 672 L182 740 Z M182 740 L214 676 L246 740 Z M246 740 L280 664 L314 740 Z M314 740 L346 668 L378 740 Z M370 740 L400 670 L430 740 Z" fill="#060b18" opacity=".92"/>
+      <path d="M0 702 Q80 678 170 694 T400 690 L400 720 L0 720 Z" fill="#dfe9ff" opacity=".1"/>
+      <path d="M0 712 Q70 686 140 700 T280 696 T400 706 L400 800 L0 800 Z" fill="url(#cNeve)"/>
+      <ellipse cx="200" cy="736" rx="180" ry="48" fill="url(#cChao)"/>
+      <g fill="#ffd98a">
+        <circle class="bokeh" cx="58" cy="560" r="4" opacity=".5"/>
+        <circle class="bokeh b2" cx="334" cy="520" r="5" opacity=".45"/>
+        <circle class="bokeh b3" cx="94" cy="470" r="3" opacity=".5"/>
+        <circle class="bokeh b4" cx="334" cy="466" r="3.5" opacity=".45"/>
+        <circle class="bokeh b5" cx="252" cy="432" r="2.5" opacity=".5"/>
+      </g>
+    </svg>
+  </div>
+  <p class="presOlho" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 1.5 L14.6 9.4 L22.5 12 L14.6 14.6 L12 22.5 L9.4 14.6 L1.5 12 L9.4 9.4 Z"/></svg></p>
   <p class="presTitulo" id="presTitulo">Temos um presente para ti</p>
   <button type="button" class="presenteBtn" id="giftbtn" aria-label="Abrir o presente">
     <span class="luz" aria-hidden="true"></span>
     <svg class="presa" viewBox="0 0 300 300" aria-hidden="true" focusable="false">
       <defs>
         <radialGradient id="gHalo" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffd98a" stop-opacity=".5"/><stop offset=".45" stop-color="#ff9d3c" stop-opacity=".18"/><stop offset="1" stop-color="#ff9d3c" stop-opacity="0"/></radialGradient>
-        <radialGradient id="gSombra" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#000" stop-opacity=".6"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+        <radialGradient id="gSombra" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#000" stop-opacity=".78"/><stop offset=".55" stop-color="#000" stop-opacity=".35"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+        <radialGradient id="gSombra2" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
         <linearGradient id="gFrente" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e0405a"/><stop offset=".5" stop-color="#c62a44"/><stop offset="1" stop-color="#8e1528"/></linearGradient>
         <linearGradient id="gLado" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a01d34"/><stop offset="1" stop-color="#5e0d1c"/></linearGradient>
         <linearGradient id="gTampaF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f25a72"/><stop offset=".55" stop-color="#d23350"/><stop offset="1" stop-color="#a51f38"/></linearGradient>
         <linearGradient id="gTampaS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b32641"/><stop offset="1" stop-color="#6f1124"/></linearGradient>
         <linearGradient id="gTampaT" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8a9c"/><stop offset=".5" stop-color="#f0596f"/><stop offset="1" stop-color="#c93250"/></linearGradient>
         <linearGradient id="gOuro" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c98a2a"/><stop offset=".3" stop-color="#ffe08a"/><stop offset=".55" stop-color="#fff3c4"/><stop offset=".8" stop-color="#f0b545"/><stop offset="1" stop-color="#b87720"/></linearGradient>
-        <linearGradient id="gOuroFina" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b87720"/><stop offset=".5" stop-color="#ffe9a8"/><stop offset="1" stop-color="#c98a2a"/></linearGradient>
         <radialGradient id="gLaco" cx="35%" cy="30%" r="85%"><stop offset="0" stop-color="#fff2c0"/><stop offset=".45" stop-color="#f7c55a"/><stop offset="1" stop-color="#b6781f"/></radialGradient>
         <radialGradient id="gNo" cx="40%" cy="35%" r="75%"><stop offset="0" stop-color="#fff6d2"/><stop offset=".6" stop-color="#eeb347"/><stop offset="1" stop-color="#a86a1a"/></radialGradient>
         <linearGradient id="gFeixe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe7b0" stop-opacity="0"/><stop offset="1" stop-color="#ffe0a0" stop-opacity=".8"/></linearGradient>
         <linearGradient id="gInterior" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a0810"/><stop offset="1" stop-color="#5c1222"/></linearGradient>
+        <pattern id="gPapel" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><circle cx="3" cy="3" r="1.1" fill="#ffe1a6" opacity=".28"/><circle cx="9" cy="9" r="1.1" fill="#ffe1a6" opacity=".28"/></pattern>
       </defs>
 
       <circle cx="166" cy="188" r="136" fill="url(#gHalo)"/>
-      <ellipse class="sombra" cx="166" cy="268" rx="108" ry="15" fill="url(#gSombra)"/>
+      <ellipse class="sombra" cx="166" cy="268" rx="112" ry="16" fill="url(#gSombra)"/>
+      <ellipse cx="166" cy="270" rx="64" ry="6" fill="#cfe0ff" opacity=".12"/>
 
       <polygon points="70,170 108,155 262,155 224,170" fill="url(#gInterior)"/>
+      <ellipse class="clarão" cx="166" cy="167" rx="72" ry="10" fill="#fff3cf"/>
       <polygon class="feixe" points="92,168 204,168 238,14 58,14" fill="url(#gFeixe)"/>
+      <ellipse class="anel" cx="166" cy="168" rx="74" ry="13" fill="none" stroke="#ffe1a6" stroke-width="3"/>
 
       <g class="caixa">
         <polygon points="70,170 224,170 224,262 70,262" fill="url(#gFrente)"/>
         <polygon points="224,170 262,155 262,247 224,262" fill="url(#gLado)"/>
+        <polygon points="70,170 224,170 224,262 70,262" fill="url(#gPapel)"/>
+        <polygon points="224,170 262,155 262,247 224,262" fill="url(#gPapel)" opacity=".7"/>
+        <polygon points="70,170 96,170 70,262" fill="#fff" opacity=".08"/>
+        <polygon points="224,170 262,155 262,178 224,193" fill="#fff" opacity=".06"/>
         <polygon points="70,170 224,170 224,186 70,186" fill="#000" opacity=".24"/>
+        <polygon points="130,170 136,170 136,262 130,262" fill="#3a0710" opacity=".2"/>
+        <polygon points="158,170 164,170 164,262 158,262" fill="#3a0710" opacity=".2"/>
         <polygon points="136,170 158,170 158,262 136,262" fill="url(#gOuro)"/>
         <polygon points="238,164.5 248,160.5 248,252.5 238,256.5" fill="url(#gOuro)" opacity=".85"/>
+        <line x1="136" y1="170" x2="136" y2="262" stroke="#7a4a10" stroke-opacity=".45" stroke-width="1"/>
+        <line x1="158" y1="170" x2="158" y2="262" stroke="#7a4a10" stroke-opacity=".45" stroke-width="1"/>
         <polygon points="70,262 224,262 262,247 262,240 224,255 70,255" fill="#000" opacity=".28"/>
-        <polyline points="70,170 224,170 224,262" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="1.4"/>
+        <polyline points="70,170 224,170 224,262" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="1.4"/>
         <polyline points="224,170 262,155 262,247" fill="none" stroke="#fff" stroke-opacity=".1" stroke-width="1.2"/>
       </g>
 
@@ -337,31 +388,42 @@ dialog#lb::backdrop{background:#050a18e6}
         <polygon points="58,138 228,138 228,170 58,170" fill="url(#gTampaF)"/>
         <polygon points="228,138 266,123 266,155 228,170" fill="url(#gTampaS)"/>
         <polygon points="58,138 96,123 266,123 228,138" fill="url(#gTampaT)"/>
+        <polygon points="58,138 228,138 228,170 58,170" fill="url(#gPapel)"/>
+        <polygon points="228,138 266,123 266,155 228,170" fill="url(#gPapel)" opacity=".7"/>
+        <polygon points="58,138 96,123 266,123 228,138" fill="url(#gPapel)" opacity=".8"/>
+        <polygon points="58,138 80,138 58,170" fill="#fff" opacity=".09"/>
         <polygon points="136,138 158,138 158,170 136,170" fill="url(#gOuro)"/>
         <polygon points="242.4,132.3 251.9,128.5 251.9,160.5 242.4,164.3" fill="url(#gOuro)" opacity=".88"/>
         <polygon points="136,138 158,138 196,123 174,123" fill="url(#gOuro)" opacity=".95"/>
-        <polygon points="58,138 228,138 228,145 58,145" fill="#fff" opacity=".16"/>
+        <line x1="136" y1="138" x2="136" y2="170" stroke="#7a4a10" stroke-opacity=".45" stroke-width="1"/>
+        <line x1="158" y1="138" x2="158" y2="170" stroke="#7a4a10" stroke-opacity=".45" stroke-width="1"/>
+        <polygon points="58,138 228,138 228,145 58,145" fill="#fff" opacity=".18"/>
         <polyline points="58,170 228,170 266,155" fill="none" stroke="#000" stroke-opacity=".28" stroke-width="2"/>
-        <polyline points="58,138 228,138 266,123" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="1.4"/>
+        <polyline points="58,138 228,138 266,123" fill="none" stroke="#fff" stroke-opacity=".24" stroke-width="1.4"/>
 
         <g class="laco">
-          <path d="M160 133 C 150 143, 140 152, 131 166 L 139 170 L 145 163 L 150 171 C 157 156, 163 146, 168 136 Z" fill="url(#gLaco)"/>
-          <path d="M172 133 C 182 143, 192 152, 201 166 L 193 170 L 187 163 L 182 171 C 175 156, 169 146, 164 136 Z" fill="url(#gLaco)"/>
-          <path d="M166 128 C 152 110, 120 92, 108 104 C 99 114, 116 128, 146 132 Z" fill="url(#gLaco)"/>
-          <path d="M166 128 C 180 110, 212 92, 224 104 C 233 114, 216 128, 186 132 Z" fill="url(#gLaco)"/>
+          <path d="M160 133 C 150 143, 140 152, 131 166 L 139 170 L 145 163 L 150 171 C 157 156, 163 146, 168 136 Z" fill="url(#gLaco)" stroke="#8a5a16" stroke-opacity=".35" stroke-width=".8"/>
+          <path d="M172 133 C 182 143, 192 152, 201 166 L 193 170 L 187 163 L 182 171 C 175 156, 169 146, 164 136 Z" fill="url(#gLaco)" stroke="#8a5a16" stroke-opacity=".35" stroke-width=".8"/>
+          <path d="M166 128 C 152 110, 120 92, 108 104 C 99 114, 116 128, 146 132 Z" fill="url(#gLaco)" stroke="#8a5a16" stroke-opacity=".35" stroke-width=".8"/>
+          <path d="M166 128 C 180 110, 212 92, 224 104 C 233 114, 216 128, 186 132 Z" fill="url(#gLaco)" stroke="#8a5a16" stroke-opacity=".35" stroke-width=".8"/>
           <path d="M160 126 C 148 114, 126 102, 116 108" fill="none" stroke="#b6781f" stroke-opacity=".55" stroke-width="2" stroke-linecap="round"/>
           <path d="M172 126 C 184 114, 206 102, 216 108" fill="none" stroke="#b6781f" stroke-opacity=".55" stroke-width="2" stroke-linecap="round"/>
           <path d="M150 112 C 136 104, 122 102, 114 106" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.5" stroke-linecap="round"/>
           <path d="M182 112 C 196 104, 210 102, 218 106" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.5" stroke-linecap="round"/>
-          <ellipse cx="166" cy="130" rx="12" ry="10" fill="url(#gNo)"/>
+          <path d="M139 150 C 136 155, 134 159, 132 163" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.2" stroke-linecap="round"/>
+          <path d="M193 150 C 196 155, 198 159, 200 163" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.2" stroke-linecap="round"/>
+          <ellipse cx="166" cy="130" rx="12" ry="10" fill="url(#gNo)" stroke="#8a5a16" stroke-opacity=".4" stroke-width=".8"/>
           <ellipse cx="162" cy="126" rx="4" ry="2.6" fill="#fff" opacity=".45" transform="rotate(-25 162 126)"/>
         </g>
       </g>
 
-      <g transform="translate(46 100)"><path class="faisca" d="M0-9 L2.2-2.2 L9 0 L2.2 2.2 L0 9 L-2.2 2.2 L-9 0 L-2.2-2.2 Z" fill="#ffe9b8"/></g>
-      <g transform="translate(256 84)"><path class="faisca f2" d="M0-9 L2.2-2.2 L9 0 L2.2 2.2 L0 9 L-2.2 2.2 L-9 0 L-2.2-2.2 Z" fill="#ffe9b8"/></g>
-      <g transform="translate(96 54)"><path class="faisca f3" d="M0-9 L2.2-2.2 L9 0 L2.2 2.2 L0 9 L-2.2 2.2 L-9 0 L-2.2-2.2 Z" fill="#fff"/></g>
-      <g transform="translate(230 38)"><path class="faisca f4" d="M0-9 L2.2-2.2 L9 0 L2.2 2.2 L0 9 L-2.2 2.2 L-9 0 L-2.2-2.2 Z" fill="#fff"/></g>
+      <g transform="translate(46 100)"><path class="faisca" d="M0-7 L1.8-1.8 L7 0 L1.8 1.8 L0 7 L-1.8 1.8 L-7 0 L-1.8-1.8 Z" fill="#ffe9b8"/></g>
+      <g transform="translate(256 84)"><path class="faisca f2" d="M0-7 L1.8-1.8 L7 0 L1.8 1.8 L0 7 L-1.8 1.8 L-7 0 L-1.8-1.8 Z" fill="#ffe9b8"/></g>
+      <g transform="translate(96 48)"><path class="faisca f3" d="M0-7 L1.8-1.8 L7 0 L1.8 1.8 L0 7 L-1.8 1.8 L-7 0 L-1.8-1.8 Z" fill="#fff"/></g>
+      <g transform="translate(232 34)"><path class="faisca f4" d="M0-7 L1.8-1.8 L7 0 L1.8 1.8 L0 7 L-1.8 1.8 L-7 0 L-1.8-1.8 Z" fill="#fff"/></g>
+      <g transform="translate(282 150)"><circle class="faisca f5" r="2" fill="#ffe9b8"/></g>
+      <g transform="translate(28 168)"><circle class="faisca f6" r="2" fill="#fff"/></g>
+      <g transform="translate(176 58)"><circle class="faisca f5" r="1.6" fill="#fff"/></g>
     </svg>
   </button>
   <p class="presSub" id="presDica">Toca na caixa para abrir.</p>
@@ -914,7 +976,10 @@ if(herobtn)herobtn.addEventListener("click",()=>{Mus.tocar();iniciarCine()});
   $("presDica").textContent=SITE.presente.dica;
   btn.setAttribute("aria-label",SITE.presente.botao);
   saltar.textContent=SITE.presente.saltar;
+  btn.classList.add("focoInicial");
   btn.focus({preventScroll:true});
+  window.addEventListener("keydown",()=>btn.classList.remove("focoInicial"),{once:true});
+  btn.addEventListener("pointerdown",()=>btn.classList.remove("focoInicial"),{once:true});
   function fecharPresente(rapido){
     pres.classList.add("sai");
     document.documentElement.classList.remove("preso");
