@@ -1005,7 +1005,7 @@ const Cine=(function(){
 })();
 function iniciarCine(){Cine.abrir()}
 const herobtn=$("herobtn");
-if(herobtn)herobtn.addEventListener("click",()=>{Mus.tocar();iniciarCine()});
+if(herobtn)herobtn.addEventListener("click",()=>{if(window.abrirVideoPrincipal)window.abrirVideoPrincipal();else{Mus.tocar();iniciarCine()}});
 
 // Ecrã inicial "Abrir o presente": abrir a caixa leva ao filme; "Saltar" vai direito ao site.
 (function(){
@@ -1034,7 +1034,7 @@ if(herobtn)herobtn.addEventListener("click",()=>{Mus.tocar();iniciarCine()});
     if(skip){setTimeout(()=>fecharPresente(true),0);return}
     Mus.tocar();
     if(!rapido)dispararConfetti();
-    setTimeout(()=>{fecharPresente(false);iniciarCine()},rapido?0:750);
+    setTimeout(()=>{fecharPresente(false);if(window.abrirVideoPrincipal)window.abrirVideoPrincipal();else iniciarCine()},rapido?0:750);
   }
   btn.addEventListener("click",()=>abrir(false));
   saltar.addEventListener("click",()=>abrir(true));
@@ -1109,15 +1109,22 @@ if(herobtn)herobtn.addEventListener("click",()=>{Mus.tocar();iniciarCine()});
     if(!outroAberto&&(!cine||cine.hidden)) document.documentElement.classList.remove('preso');
     if(foco) p.btn.focus({preventScroll:true});
   }
+  function abrir(p){
+    if(!p) return;
+    pares.forEach(q=>{ if(q!==p&&!q.box.hidden) fechar(q,false); });
+    if(typeof Mus!=='undefined'&&Mus.tocando){try{Mus.alternar();}catch(e){}}
+    p.box.hidden=false; document.documentElement.classList.add('preso');
+    try{p.vid.currentTime=0;}catch(e){}
+    const pr=p.vid.play(); if(pr&&pr.catch)pr.catch(()=>{});
+    p.xf.focus({preventScroll:true});
+  }
+  window.abrirVideoPrincipal=function(){
+    const p=pares.find(q=>q.box.id==='vd'); if(!p) return;
+    p.vid.addEventListener('ended',function(){ fechar(p,false); },{once:true});
+    abrir(p);
+  };
   pares.forEach(p=>{
-    p.btn.addEventListener('click',()=>{
-      pares.forEach(q=>{ if(q!==p&&!q.box.hidden) fechar(q,false); });
-      if(typeof Mus!=='undefined'&&Mus.tocando){try{Mus.alternar();}catch(e){}}
-      p.box.hidden=false; document.documentElement.classList.add('preso');
-      try{p.vid.currentTime=0;}catch(e){}
-      const pr=p.vid.play(); if(pr&&pr.catch)pr.catch(()=>{});
-      p.xf.focus({preventScroll:true});
-    });
+    p.btn.addEventListener('click',()=>abrir(p));
     p.xf.addEventListener('click',()=>fechar(p,true));
   });
   document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ const p=pares.find(q=>!q.box.hidden); if(p) fechar(p,true); } });
