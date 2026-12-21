@@ -42,9 +42,10 @@ nav a:hover{color:var(--accent)}
 .hero{padding:24px 0 8px}
 .heroBtn{margin-top:20px;font:600 1rem var(--body);color:var(--on-accent);background:var(--accent);border:0;border-radius:99px;padding:12px 24px;cursor:pointer;box-shadow:0 6px 16px #0003}
 .heroBtn:hover{filter:brightness(1.08)}
-#vnovo,#vrecap{margin-left:10px;background:linear-gradient(90deg,#ff2e8a,#7b2cff,#ff8a00);color:#fff}
+#vnovo,#vrecap,#vdwas{margin-left:10px;background:linear-gradient(90deg,#ff2e8a,#7b2cff,#ff8a00);color:#fff}
 #vrecap{background:linear-gradient(90deg,#0ea5e9,#6366f1,#a855f7)}
-@media (max-width:460px){#vnovo,#vrecap{display:block;margin:12px 0 0}}
+#vdwas{background:linear-gradient(90deg,#f59e0b,#ef4444,#ec4899)}
+@media (max-width:460px){#vnovo,#vrecap,#vdwas{display:block;margin:12px 0 0}}
 .snowbtn{font:inherit;font-size:.85rem;color:var(--muted);background:transparent;border:1px solid var(--line);border-radius:99px;padding:8px 14px;cursor:pointer}
 
 /* Ecrã inicial: árvore animada (antes do presente) */
@@ -293,9 +294,9 @@ dialog#lb::backdrop{background:#050a18e6}
   #snow{display:none}
 }
 /* Vídeo novo (Adeus 2026): ecrã inteiro com o MP4 */
-#vn,#vr{position:fixed;inset:0;z-index:70;background:#000;display:flex;align-items:center;justify-content:center}
-#vn[hidden],#vr[hidden]{display:none}
-#vn video,#vr video{width:100%;height:100%;max-height:100%;object-fit:contain;background:#000}
+#vn,#vr,#vd{position:fixed;inset:0;z-index:70;background:#000;display:flex;align-items:center;justify-content:center}
+#vn[hidden],#vr[hidden],#vd[hidden]{display:none}
+#vn video,#vr video,#vd video{width:100%;height:100%;max-height:100%;object-fit:contain;background:#000}
 .vnFechar{position:absolute;top:14px;right:14px;z-index:2;font:600 .95rem var(--body);color:#fff;background:#000000a6;border:1px solid #ffffff40;border-radius:99px;padding:10px 16px;cursor:pointer;min-height:40px}
 .vnFechar:hover{background:#000000cc}
 .vnFechar:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
@@ -448,6 +449,7 @@ dialog#lb::backdrop{background:#050a18e6}
   <button type="button" class="heroBtn" id="herobtn">Ver o filme</button>
   <button type="button" class="heroBtn" id="vnovo">Ver o vídeo novo</button>
   <button type="button" class="heroBtn" id="vrecap">Ver o recap do ano</button>
+  <button type="button" class="heroBtn" id="vdwas">Ver o recap (Die With a Smile)</button>
 </section>
 <nav aria-label="Secções">
 <a href="#numeros">Números</a><a href="#album">Álbum</a><a href="#planos">2027</a><a href="#fim">Final</a>
@@ -492,6 +494,14 @@ dialog#lb::backdrop{background:#050a18e6}
   <button type="button" class="vnFechar" id="vrFechar">✕ Fechar</button>
   <video id="vrVideo" playsinline controls preload="metadata" poster="fotos/foto-001.jpg">
     <source src="recap-2026.mp4" type="video/mp4">
+  </video>
+</div>
+
+<!-- Recap do ano com a música "Die With a Smile" (Bruno Mars e Lady Gaga). -->
+<div id="vd" hidden role="dialog" aria-modal="true" aria-label="Vídeo: Recap 2026 (Die With a Smile)">
+  <button type="button" class="vnFechar" id="vdFechar">✕ Fechar</button>
+  <video id="vdVideo" playsinline controls preload="metadata" poster="fotos/foto-001.jpg">
+    <source src="recap-2026-die-with-a-smile.mp4" type="video/mp4">
   </video>
 </div>
 
@@ -1089,7 +1099,7 @@ if(herobtn)herobtn.addEventListener("click",()=>{Mus.tocar();iniciarCine()});
 })();
 // Vídeos em ecrã inteiro (Adeus 2026 e Recap 2026): abrem e fecham ao pedir.
 (function(){
-  const pares=[['vn','vnVideo','vnovo','vnFechar'],['vr','vrVideo','vrecap','vrFechar']].map(a=>({box:document.getElementById(a[0]),vid:document.getElementById(a[1]),btn:document.getElementById(a[2]),xf:document.getElementById(a[3])})).filter(p=>p.box&&p.vid&&p.btn&&p.xf);
+  const pares=[['vn','vnVideo','vnovo','vnFechar'],['vr','vrVideo','vrecap','vrFechar'],['vd','vdVideo','vdwas','vdFechar']].map(a=>({box:document.getElementById(a[0]),vid:document.getElementById(a[1]),btn:document.getElementById(a[2]),xf:document.getElementById(a[3])})).filter(p=>p.box&&p.vid&&p.btn&&p.xf);
   if(!pares.length)return;
   function fechar(p,foco){
     try{p.vid.pause();}catch(e){}
