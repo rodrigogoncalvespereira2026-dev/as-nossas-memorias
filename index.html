@@ -269,6 +269,9 @@ dialog#lb::backdrop{background:#050a18e6}
 .cineCont{position:absolute;top:max(20px,env(safe-area-inset-top,0px));left:max(18px,env(safe-area-inset-left,0px));z-index:8;font:600 .82rem/1 var(--body);color:#ffffffb0;letter-spacing:.05em;font-variant-numeric:tabular-nums}
 .cineSair{position:absolute;top:max(10px,env(safe-area-inset-top,0px));right:max(12px,env(safe-area-inset-right,0px));z-index:8;font:600 .85rem var(--body);color:#fff;background:#ffffff1c;border:1px solid #ffffff45;border-radius:99px;padding:10px 16px;cursor:pointer;backdrop-filter:blur(6px)}
 .cineSair:hover{background:#ffffff30}
+.cineTop{position:absolute;top:max(10px,env(safe-area-inset-top,0px));right:max(12px,env(safe-area-inset-right,0px));z-index:8;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;max-width:calc(100% - 100px)}
+.cineTop .cineSair{position:static}
+a.cineSair,a.cineVer{text-decoration:none;display:inline-block}
 .cineCtrls{position:absolute;left:0;right:0;bottom:0;z-index:8;display:flex;align-items:center;gap:10px;padding:22px max(14px,env(safe-area-inset-right,0px)) max(14px,env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px));background:linear-gradient(transparent,#000b)}
 .cineBtn{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:600 1.05rem/1 var(--body);color:#fff;background:#ffffff1f;border:1px solid #ffffff47;cursor:pointer;padding:0}
 .cineBtn:hover{background:#ffffff36}
@@ -526,13 +529,13 @@ dialog#lb::backdrop{background:#050a18e6}
 <!-- Filme das memórias: abre depois do presente. Ecrã inteiro, fotos com animação e música. -->
 <div id="cine" hidden role="dialog" aria-modal="true" aria-label="Filme das nossas memórias">
   <span class="cineCont" id="cineCont"></span>
-  <button type="button" class="cineSair" id="cineSair">Saltar filme</button>
+  <div class="cineTop"><a class="cineSair" id="cineDown" href="filme-original.mp4" download="filme-original.mp4">Transferir filme</a><button type="button" class="cineSair" id="cineSair">Saltar filme</button></div>
   <div class="cinePalco" id="cinePalco"></div>
   <div id="cineFim" hidden>
     <p class="cineFimTit" id="cineFimTit"></p>
     <p class="cineFimTxt" id="cineFimTxt"></p>
     <p class="cineFimAss" id="cineFimAss"></p>
-    <div class="cineFimBtns"><button type="button" class="cineVer" id="cineVer">Ver o site</button><button type="button" class="cineRever" id="cineRever">↺ Rever o filme</button></div>
+    <div class="cineFimBtns"><button type="button" class="cineVer" id="cineVer">Ver o site</button><a class="cineVer" id="cineDown2" href="filme-original.mp4" download="filme-original.mp4">Transferir filme</a><button type="button" class="cineRever" id="cineRever">↺ Rever o filme</button></div>
   </div>
   <div class="cineCtrls">
     <button type="button" class="cineBtn" id="cinePlay" aria-label="Pausa">❚❚</button>
